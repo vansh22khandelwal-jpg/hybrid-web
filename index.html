@@ -101,7 +101,7 @@
       alert("Code copied!");
     }
 
-    function createApp() {
+ /*   function createApp() {
       const url = document.getElementById("siteUrl").value.trim();
       const name = document.getElementById("appName").value.trim().replace(/[^a-zA-Z0-9]/g, "");
 
@@ -113,7 +113,24 @@
       const title = encodeURIComponent(`BUILD|${name}|${url}`);
       const body = encodeURIComponent(`App Name: ${name}\nWebsite URL: ${url}`);
       window.open(`https://github.com{title}&body=${body}`, "_blank");
+    }*/
+    function createApp() {
+  const url = document.getElementById("siteUrl").value.trim();
+  const name = document.getElementById("appName").value.trim().replace(/[^a-zA-Z0-9]/g, "");
+
+  if (!url || !name) {
+    alert("Please enter both Website URL and App Name!");
+    return;
+  }
+
+  const title = encodeURIComponent("BUILD|" + name + "|" + url);
+  const body = encodeURIComponent("App Name: " + name + "\nWebsite URL: " + url);
+  
+  const githubUrl = "https://github.com" + title + "&body=" + body;
+  
+  window.open(githubUrl, "_blank");
     }
+    
   </script>
 </body>
 </html>
