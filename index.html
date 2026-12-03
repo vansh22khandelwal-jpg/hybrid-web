@@ -1,159 +1,438 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HybridJS — Web to Native Android SDK & Builder</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #090d16; color: #e2e8f0; }
-    nav { background: #111827; border-bottom: 1px solid #1f2937; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    .brand { font-size: 20px; font-weight: 800; color: #38bdf8; }
-    .tabs { display: flex; gap: 10px; }
-    .tab-btn { background: transparent; color: #94a3b8; border: 1px solid transparent; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: #1e293b; color: #38bdf8; border-color: #334155; }
-    .container { max-width: 850px; margin: 30px auto; padding: 0 16px; }
-    .page { display: none; }
-    .page.active { display: block; }
-    .doc-section { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    .doc-section h3 { margin-top: 0; color: #38bdf8; display: flex; justify-content: space-between; align-items: center; }
-    .badge { font-size: 12px; background: #0284c722; color: #38bdf8; padding: 4px 10px; border-radius: 20px; border: 1px solid #0284c755; }
-    pre { background: #030712; border: 1px solid #1f2937; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #7dd3fc; }
-    .copy-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; float: right; margin-bottom: 8px; }
-    .builder-card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 28px; max-width: 500px; margin: 0 auto; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
-    input { width: 100%; padding: 13px; margin-bottom: 18px; border-radius: 8px; border: 1px solid #334155; background: #030712; color: #fff; font-size: 15px; }
-    .primary-btn { width: 100%; padding: 14px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HybridJS — Android App Builder</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:#090d16;
+  color:#e2e8f0;
+}
+
+nav{
+  background:#111827;
+  border-bottom:1px solid #1f2937;
+  padding:14px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand{
+  font-size:21px;
+  font-weight:800;
+  color:#38bdf8;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+}
+
+.tab-btn{
+  background:transparent;
+  color:#94a3b8;
+  border:1px solid transparent;
+  padding:9px 13px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.tab-btn.active{
+  background:#1e293b;
+  color:#38bdf8;
+  border-color:#334155;
+}
+
+.container{
+  max-width:850px;
+  margin:30px auto;
+  padding:0 16px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.doc-section{
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+.doc-section h3{
+  margin-top:0;
+  color:#38bdf8;
+}
+
+.badge{
+  font-size:11px;
+  background:#0284c722;
+  color:#38bdf8;
+  padding:4px 9px;
+  border-radius:20px;
+  border:1px solid #0284c755;
+}
+
+pre{
+  background:#030712;
+  border:1px solid #1f2937;
+  padding:14px;
+  border-radius:8px;
+  overflow-x:auto;
+  font-size:13px;
+  color:#7dd3fc;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.copy-btn{
+  background:#1e293b;
+  color:white;
+  border:1px solid #334155;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  margin-bottom:8px;
+}
+
+.builder-card{
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:14px;
+  padding:25px;
+  max-width:500px;
+  margin:auto;
+}
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:7px;
+  color:#cbd5e1;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  margin-bottom:19px;
+  border-radius:8px;
+  border:1px solid #334155;
+  background:#030712;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#0284c7;
+}
+
+.primary-btn{
+  width:100%;
+  padding:14px;
+  background:#0284c7;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.primary-btn:disabled{
+  opacity:.5;
+}
+
+.note{
+  color:#94a3b8;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+}
+
+#status{
+  margin-top:15px;
+  font-size:13px;
+  color:#38bdf8;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:450px){
+  nav{align-items:flex-start}
+  .tabs{width:100%}
+  .tab-btn{flex:1;font-size:12px}
+}
+</style>
 </head>
+
 <body>
 
-  <nav>
-    <div class="brand">⚡ HybridJS</div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('docs', this)">📘 Documentation</button>
-      <button class="tab-btn" onclick="switchTab('builder', this)">🚀 Create App</button>
-    </div>
-  </nav>
+<nav>
+  <div class="brand">⚡ HybridJS</div>
 
-  <div class="container">
-    <!-- TAB 1: DOCUMENTATION -->
-    <div id="docs" class="page active">
-      <div class="doc-section">
-        <h3>1. Quick Setup <span class="badge">CDN</span></h3>
-        <p>Apni website ke <code>&lt;head&gt;</code> tag mein yeh script lagayein:</p>
-        <button class="copy-btn" onclick="copyText('code1')">Copy</button>
-        <pre id="code1">&lt;script src="https://github.io"&gt;&lt;/script&gt;</pre>
-      </div>
+  <div class="tabs">
+    <button class="tab-btn active"
+      onclick="switchTab('docs',this)">
+      📘 Documentation
+    </button>
 
-      <div class="doc-section">
-        <h3>2. Native Toast Message <span class="badge">Hybrid.toast()</span></h3>
-        <button class="copy-btn" onclick="copyText('code2')">Copy</button>
-        <pre id="code2">Hybrid.toast("Order placed successfully!");</pre>
-      </div>
+    <button class="tab-btn"
+      onclick="switchTab('builder',this)">
+      🚀 Create App
+    </button>
+  </div>
+</nav>
 
-      <div class="doc-section">
-        <h3>3. Device Vibration <span class="badge">Hybrid.vibrate()</span></h3>
-        <button class="copy-btn" onclick="copyText('code3')">Copy</button>
-        <pre id="code3">Hybrid.vibrate(200);</pre>
-      </div>
+<div class="container">
 
-      <div class="doc-section">
-        <h3>4. Native Share Sheet <span class="badge">Hybrid.share()</span></h3>
-        <button class="copy-btn" onclick="copyText('code4')">Copy</button>
-        <pre id="code4">Hybrid.share("Check out my app", "https://example.com");</pre>
-      </div>
+<!-- DOCUMENTATION -->
 
-      <div class="doc-section">
-        <h3>5. Native Alert Popup <span class="badge">Hybrid.alert()</span></h3>
-        <button class="copy-btn" onclick="copyText('code5')">Copy</button>
-        <pre id="code5">Hybrid.alert("Payment Done", "Thank you for shopping!");</pre>
-      </div>
-    </div>
+<div id="docs" class="page active">
 
-    <!-- TAB 2: CREATE APP -->
-    <div id="builder" class="page">
-      <div class="builder-card">
-        <h2 style="margin-top:0; color:#38bdf8;">Build Your Android App</h2>
-        <p style="color:#94a3b8; font-size:14px; margin-bottom:20px;">Apna URL aur App Name daalein aur build request submit karein.</p>
+  <div class="doc-section">
+    <h3>1. Quick Setup <span class="badge">CDN</span></h3>
 
-        <label>Website URL</label>
-        <input type="url" id="siteUrl" placeholder="https://yourwebsite.com" required />
+    <p>Add this script to your website's head section:</p>
 
-        <label>App Name</label>
-        <input type="text" id="appName" placeholder="MyAwesomeApp" required />
+    <button class="copy-btn" onclick="copyText('code1')">
+      Copy
+    </button>
 
-        <button class="primary-btn" onclick="createApp()">Create Android App →</button>
-      </div>
-    </div>
+    <pre id="code1">&lt;script src="https://YOUR_USERNAME.github.io/hybridjs/hybrid.js"&gt;&lt;/script&gt;</pre>
   </div>
 
-  <script>
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-    }
+  <div class="doc-section">
+    <h3>2. Native Toast <span class="badge">Hybrid.toast()</span></h3>
+    <button class="copy-btn" onclick="copyText('code2')">Copy</button>
+    <pre id="code2">Hybrid.toast("Order placed successfully!");</pre>
+  </div>
 
-    function copyText(id) {
-      navigator.clipboard.writeText(document.getElementById(id).innerText);
-      alert("Code copied!");
-    }
+  <div class="doc-section">
+    <h3>3. Device Vibration <span class="badge">Hybrid.vibrate()</span></h3>
+    <button class="copy-btn" onclick="copyText('code3')">Copy</button>
+    <pre id="code3">Hybrid.vibrate(200);</pre>
+  </div>
 
- /*   function createApp() {
-      const url = document.getElementById("siteUrl").value.trim();
-      const name = document.getElementById("appName").value.trim().replace(/[^a-zA-Z0-9]/g, "");
+  <div class="doc-section">
+    <h3>4. Native Share <span class="badge">Hybrid.share()</span></h3>
+    <button class="copy-btn" onclick="copyText('code4')">Copy</button>
+    <pre id="code4">Hybrid.share("Check out my app", "https://example.com");</pre>
+  </div>
 
-      if (!url || !name) {
-        alert("Please enter both Website URL and App Name!");
-        return;
-      }
+  <div class="doc-section">
+    <h3>5. Native Alert <span class="badge">Hybrid.alert()</span></h3>
+    <button class="copy-btn" onclick="copyText('code5')">Copy</button>
+    <pre id="code5">Hybrid.alert("Payment Done", "Thank you!");</pre>
+  </div>
 
-      const title = encodeURIComponent(`BUILD|${name}|${url}`);
-      const body = encodeURIComponent(`App Name: ${name}\nWebsite URL: ${url}`);
-      window.open(`https://github.com{title}&body=${body}`, "_blank");
-    }*/
-    function createApp() {
-  const url = document.getElementById("siteUrl").value.trim();
-  const name = document.getElementById("appName").value.trim().replace(/[^a-zA-Z0-9]/g, "");
+  <div class="doc-section">
+    <h3>6. Native Notification <span class="badge">Hybrid.notify()</span></h3>
+    <button class="copy-btn" onclick="copyText('code6')">Copy</button>
+    <pre id="code6">Hybrid.notify("New Order", "You received a new order!");</pre>
+  </div>
 
-  if (!url || !name) {
-    alert("Please enter both Website URL and App Name!");
+</div>
+
+<!-- APP BUILDER -->
+
+<div id="builder" class="page">
+
+  <div class="builder-card">
+
+    <h2 style="margin-top:0;color:#38bdf8">
+      Build Your Android App
+    </h2>
+
+    <p style="color:#94a3b8;font-size:14px;margin-bottom:25px">
+      Enter your website details to request your Android app.
+    </p>
+
+    <form id="buildForm">
+
+      <label>Website URL</label>
+
+      <input
+        type="url"
+        id="siteUrl"
+        placeholder="https://yourwebsite.com"
+        required
+      >
+
+      <label>App Name</label>
+
+      <input
+        type="text"
+        id="appName"
+        placeholder="My Awesome App"
+        maxlength="40"
+        required
+      >
+
+      <button class="primary-btn" type="submit">
+        Create Android App →
+      </button>
+
+    </form>
+
+    <div id="status"></div>
+
+    <p class="note">
+      Your build request will be submitted through GitHub.
+      You may need to sign in to GitHub and submit the issue.
+    </p>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+
+// IMPORTANT: Change these values
+const CONFIG = {
+  githubOwner: "YOUR_USERNAME",
+  githubRepo: "YOUR_REPOSITORY"
+};
+
+// TAB SWITCHING
+
+function switchTab(tabId,btn){
+
+  document.querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
+
+  document.querySelectorAll(".tab-btn")
+    .forEach(b=>b.classList.remove("active"));
+
+  document.getElementById(tabId)
+    .classList.add("active");
+
+  btn.classList.add("active");
+}
+
+
+// COPY CODE
+
+async function copyText(id){
+
+  const text = document.getElementById(id).textContent;
+
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Code copied successfully!");
+  }
+  catch(e){
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    document.execCommand("copy");
+    textarea.remove();
+
+    alert("Code copied!");
+  }
+}
+
+
+// CREATE ANDROID APP REQUEST
+
+document.getElementById("buildForm")
+.addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const urlInput = document.getElementById("siteUrl").value.trim();
+  const appName = document.getElementById("appName").value.trim();
+  const status = document.getElementById("status");
+
+  let website;
+
+  try{
+    website = new URL(urlInput);
+  }
+  catch(e){
+    status.textContent = "Please enter a valid website URL.";
     return;
   }
 
-  const title = encodeURIComponent("BUILD|" + name + "|" + url);
-  const body = encodeURIComponent("App Name: " + name + "\nWebsite URL: " + url);
-
-  // Phone clipboard bug se bachne ke liye path ko tod kar joda hai
-  const host = "github.com";
-  const user = "vansh22khandelwal-jpg";
-  const repo = "hybridapp";
-  const finalLink = "https://" + host + "/" + user + "/" + repo + "/issues/new?title=" + title + "&body=" + body;
-
-  window.open(finalLink, "_blank");
-    }
-    
-    /*
-    
-    function createApp() {
-  const url = document.getElementById("siteUrl").value.trim();
-  const name = document.getElementById("appName").value.trim().replace(/[^a-zA-Z0-9]/g, "");
-
-  if (!url || !name) {
-    alert("Please enter both Website URL and App Name!");
+  if(!["http:","https:"].includes(website.protocol)){
+    status.textContent = "Only HTTP and HTTPS URLs are supported.";
     return;
   }
 
-  const title = encodeURIComponent("BUILD|" + name + "|" + url);
-  const body = encodeURIComponent("App Name: " + name + "\nWebsite URL: " + url);
-  
-  const githubUrl = "https://github.com" + title + "&body=" + body;
-  
-  window.open(githubUrl, "_blank");
-    }
-    */
-  </script>
+  if(!appName){
+    status.textContent = "Please enter an app name.";
+    return;
+  }
+
+  if(
+    CONFIG.githubOwner === "YOUR_USERNAME" ||
+    CONFIG.githubRepo === "YOUR_REPOSITORY"
+  ){
+    status.textContent = "Please configure your GitHub repository first.";
+    return;
+  }
+
+  const requestId = crypto.randomUUID();
+
+  const request = {
+    request_id: requestId,
+    app_name: appName,
+    website_url: website.href,
+    requested_at: new Date().toISOString(),
+    platform: "Android",
+    sdk: "HybridJS"
+  };
+
+  const title = "BUILD | " + appName;
+
+  const body = [
+    "## HybridJS Build Request",
+    "",
+    "```json",
+    JSON.stringify(request,null,2),
+    "```",
+    "",
+    "Please build the Android application using the HybridJS build workflow."
+  ].join("\n");
+
+  const githubUrl =
+    "https://github.com/" +
+    CONFIG.githubOwner + "/" +
+    CONFIG.githubRepo +
+    "/issues/new?title=" +
+    encodeURIComponent(title) +
+    "&body=" +
+    encodeURIComponent(body) +
+    "&labels=" +
+    encodeURIComponent("build-request");
+
+  status.textContent = "Opening GitHub build request...";
+
+  window.location.href = githubUrl;
+
+});
+
+</script>
+
 </body>
-</html>
+    </html>
+    
