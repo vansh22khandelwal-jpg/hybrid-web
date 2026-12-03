@@ -7,39 +7,27 @@
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #090d16; color: #e2e8f0; }
-    
-    /* Navbar & Tabs */
     nav { background: #111827; border-bottom: 1px solid #1f2937; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    .brand { font-size: 20px; font-weight: 800; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+    .brand { font-size: 20px; font-weight: 800; color: #38bdf8; }
     .tabs { display: flex; gap: 10px; }
     .tab-btn { background: transparent; color: #94a3b8; border: 1px solid transparent; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: #1e293b; color: #38bdf8; border-color: #334155; }
-
-    /* Container */
     .container { max-width: 850px; margin: 30px auto; padding: 0 16px; }
     .page { display: none; }
     .page.active { display: block; }
-
-    /* Documentation Styling */
     .doc-section { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
     .doc-section h3 { margin-top: 0; color: #38bdf8; display: flex; justify-content: space-between; align-items: center; }
     .badge { font-size: 12px; background: #0284c722; color: #38bdf8; padding: 4px 10px; border-radius: 20px; border: 1px solid #0284c755; }
-    pre { background: #030712; border: 1px solid #1f2937; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #7dd3fc; position: relative; }
+    pre { background: #030712; border: 1px solid #1f2937; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #7dd3fc; }
     .copy-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; float: right; margin-bottom: 8px; }
-
-    /* Create App Form */
     .builder-card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 28px; max-width: 500px; margin: 0 auto; }
     label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
     input { width: 100%; padding: 13px; margin-bottom: 18px; border-radius: 8px; border: 1px solid #334155; background: #030712; color: #fff; font-size: 15px; }
-    input:focus { outline: none; border-color: #38bdf8; }
     .primary-btn { width: 100%; padding: 14px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .primary-btn:disabled { background: #334155; cursor: not-allowed; }
-    .status { margin-top: 18px; padding: 14px; border-radius: 8px; background: #030712; border: 1px solid #1f2937; display: none; line-height: 1.5; }
   </style>
 </head>
 <body>
 
-  <!-- TOP NAVIGATION WITH 2 TABS -->
   <nav>
     <div class="brand">⚡ HybridJS</div>
     <div class="tabs">
@@ -49,42 +37,37 @@
   </nav>
 
   <div class="container">
-
     <!-- TAB 1: DOCUMENTATION -->
     <div id="docs" class="page active">
       <div class="doc-section">
         <h3>1. Quick Setup <span class="badge">CDN</span></h3>
-        <p>Apni website ke <code>&lt;head&gt;</code> tag mein yeh script lagayein. Yeh automatically check karega ki user browser mein hai ya native app mein.</p>
+        <p>Apni website ke <code>&lt;head&gt;</code> tag mein yeh script lagayein:</p>
         <button class="copy-btn" onclick="copyText('code1')">Copy</button>
         <pre id="code1">&lt;script src="https://github.io"&gt;&lt;/script&gt;</pre>
       </div>
 
       <div class="doc-section">
         <h3>2. Native Toast Message <span class="badge">Hybrid.toast()</span></h3>
-        <p>Screen ke neeche asli Android system toast dikhane ke liye:</p>
         <button class="copy-btn" onclick="copyText('code2')">Copy</button>
         <pre id="code2">Hybrid.toast("Order placed successfully!");</pre>
       </div>
 
       <div class="doc-section">
         <h3>3. Device Vibration <span class="badge">Hybrid.vibrate()</span></h3>
-        <p>Button click ya payment success par phone vibrate karne ke liye (milliseconds mein):</p>
         <button class="copy-btn" onclick="copyText('code3')">Copy</button>
         <pre id="code3">Hybrid.vibrate(200);</pre>
       </div>
 
       <div class="doc-section">
         <h3>4. Native Share Sheet <span class="badge">Hybrid.share()</span></h3>
-        <p>WhatsApp, Instagram, ya kisi bhi app par link/text share karne ke liye:</p>
         <button class="copy-btn" onclick="copyText('code4')">Copy</button>
         <pre id="code4">Hybrid.share("Check out my app", "https://example.com");</pre>
       </div>
 
       <div class="doc-section">
         <h3>5. Native Alert Popup <span class="badge">Hybrid.alert()</span></h3>
-        <p>Android ka native dialog box dikhane ke liye:</p>
         <button class="copy-btn" onclick="copyText('code5')">Copy</button>
-        <pre id="code5">Hybrid.alert("Payment Done", "Thank you for shopping with us!");</pre>
+        <pre id="code5">Hybrid.alert("Payment Done", "Thank you for shopping!");</pre>
       </div>
     </div>
 
@@ -92,26 +75,20 @@
     <div id="builder" class="page">
       <div class="builder-card">
         <h2 style="margin-top:0; color:#38bdf8;">Build Your Android App</h2>
-        <p style="color:#94a3b8; font-size:14px; margin-bottom:20px;">Apni website ka URL aur App ka naam daalein. Cloud server 1 minute mein aapka APK tayar kar dega.</p>
+        <p style="color:#94a3b8; font-size:14px; margin-bottom:20px;">Apna URL aur App Name daalein aur build request submit karein.</p>
 
         <label>Website URL</label>
         <input type="url" id="siteUrl" placeholder="https://yourwebsite.com" required />
 
-        <label>App Name (Letters & numbers only)</label>
+        <label>App Name</label>
         <input type="text" id="appName" placeholder="MyAwesomeApp" required />
 
-        <button class="primary-btn" id="buildBtn" onclick="createApp()">Generate APK Now</button>
-
-        <div class="status" id="statusBox"></div>
+        <button class="primary-btn" onclick="createApp()">Create Android App →</button>
       </div>
     </div>
-
   </div>
 
   <script>
-    // Yahan apna Cloudflare Worker URL daalein
-    const WORKER_URL = "https://hybrid-api.YOUR_SUBDOMAIN.workers.dev";
-
     function switchTab(tabId, btn) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -120,41 +97,22 @@
     }
 
     function copyText(id) {
-      const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
       alert("Code copied!");
     }
 
-    async function createApp() {
+    function createApp() {
       const url = document.getElementById("siteUrl").value.trim();
       const name = document.getElementById("appName").value.trim().replace(/[^a-zA-Z0-9]/g, "");
-      const statusBox = document.getElementById("statusBox");
-      const btn = document.getElementById("buildBtn");
 
       if (!url || !name) {
         alert("Please enter both Website URL and App Name!");
         return;
       }
 
-      btn.disabled = true;
-      statusBox.style.display = "block";
-      statusBox.innerHTML = "⏳ Cloud build server par request bheji ja rahi hai...";
-
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ website_url: url, app_name: name })
-        });
-
-        if (!res.ok) throw new Error("Server busy, please try again.");
-
-        statusBox.innerHTML = `✅ <b>Build Started for "${name}"!</b><br><br>Aapka app cloud par compile ho raha hai (1–2 minute lagenge).<br><a href="https://github.com" target="_blank" style="color:#38bdf8;">Build Status & Download Yahan Dekhein →</a>`;
-      } catch (err) {
-        statusBox.innerHTML = "❌ Error: " + err.message;
-      } finally {
-        btn.disabled = false;
-      }
+      const title = encodeURIComponent(`BUILD|${name}|${url}`);
+      const body = encodeURIComponent(`App Name: ${name}\nWebsite URL: ${url}`);
+      window.open(`https://github.com{title}&body=${body}`, "_blank");
     }
   </script>
 </body>
