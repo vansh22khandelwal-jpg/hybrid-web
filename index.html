@@ -3,436 +3,390 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HybridJS — Android App Builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hynat Native Playground</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:system-ui,sans-serif;
-  background:#090d16;
-  color:#e2e8f0;
+* {
+    box-sizing: border-box;
 }
 
-nav{
-  background:#111827;
-  border-bottom:1px solid #1f2937;
-  padding:14px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  position:sticky;
-  top:0;
-  z-index:10;
+body {
+    margin: 0;
+    background: #0d111b;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
 }
 
-.brand{
-  font-size:21px;
-  font-weight:800;
-  color:#38bdf8;
+header {
+    padding: 24px 18px;
+    background: #151c2c;
+    border-bottom: 1px solid #28334a;
 }
 
-.tabs{
-  display:flex;
-  gap:8px;
+header h1 {
+    margin: 0;
+    font-size: 25px;
 }
 
-.tab-btn{
-  background:transparent;
-  color:#94a3b8;
-  border:1px solid transparent;
-  padding:9px 13px;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:600;
+header p {
+    color: #9caac1;
+    font-size: 13px;
 }
 
-.tab-btn.active{
-  background:#1e293b;
-  color:#38bdf8;
-  border-color:#334155;
+.container {
+    padding: 16px;
+    max-width: 850px;
+    margin: auto;
 }
 
-.container{
-  max-width:850px;
-  margin:30px auto;
-  padding:0 16px;
+.search {
+    width: 100%;
+    padding: 14px;
+    background: #192235;
+    border: 1px solid #34415c;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    margin-bottom: 18px;
 }
 
-.page{display:none}
-.page.active{display:block}
-
-.doc-section{
-  background:#111827;
-  border:1px solid #1f2937;
-  border-radius:12px;
-  padding:20px;
-  margin-bottom:18px;
+.category {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #91a8ff;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-.doc-section h3{
-  margin-top:0;
-  color:#38bdf8;
+.feature {
+    background: #171f30;
+    border: 1px solid #29364e;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
 }
 
-.badge{
-  font-size:11px;
-  background:#0284c722;
-  color:#38bdf8;
-  padding:4px 9px;
-  border-radius:20px;
-  border:1px solid #0284c755;
+.feature h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
 }
 
-pre{
-  background:#030712;
-  border:1px solid #1f2937;
-  padding:14px;
-  border-radius:8px;
-  overflow-x:auto;
-  font-size:13px;
-  color:#7dd3fc;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+.feature p {
+    color: #9caac1;
+    font-size: 12px;
+    margin: 0 0 13px;
 }
 
-.copy-btn{
-  background:#1e293b;
-  color:white;
-  border:1px solid #334155;
-  padding:6px 12px;
-  border-radius:6px;
-  cursor:pointer;
-  margin-bottom:8px;
+.feature button {
+    background: #526df5;
+    border: none;
+    padding: 10px 17px;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
-.builder-card{
-  background:#111827;
-  border:1px solid #1f2937;
-  border-radius:14px;
-  padding:25px;
-  max-width:500px;
-  margin:auto;
+.feature button:active {
+    opacity: .7;
 }
 
-label{
-  display:block;
-  font-size:14px;
-  font-weight:600;
-  margin-bottom:7px;
-  color:#cbd5e1;
+.code {
+    display: none;
+    background: #080d16;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    color: #a9c5ff;
+    font-size: 12px;
+    white-space: pre-wrap;
 }
 
-input{
-  width:100%;
-  padding:13px;
-  margin-bottom:19px;
-  border-radius:8px;
-  border:1px solid #334155;
-  background:#030712;
-  color:white;
-  font-size:15px;
-  outline:none;
+.result {
+    margin-top: 12px;
+    color: #8ee7ae;
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
-input:focus{
-  border-color:#0284c7;
-}
-
-.primary-btn{
-  width:100%;
-  padding:14px;
-  background:#0284c7;
-  color:white;
-  border:none;
-  border-radius:8px;
-  font-size:16px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.primary-btn:disabled{
-  opacity:.5;
-}
-
-.note{
-  color:#94a3b8;
-  font-size:12px;
-  line-height:1.6;
-  margin-top:15px;
-}
-
-#status{
-  margin-top:15px;
-  font-size:13px;
-  color:#38bdf8;
-  overflow-wrap:anywhere;
-}
-
-@media(max-width:450px){
-  nav{align-items:flex-start}
-  .tabs{width:100%}
-  .tab-btn{flex:1;font-size:12px}
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #73819a;
+    font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="brand">⚡ HybridJS</div>
-
-  <div class="tabs">
-    <button class="tab-btn active"
-      onclick="switchTab('docs',this)">
-      📘 Documentation
-    </button>
-
-    <button class="tab-btn"
-      onclick="switchTab('builder',this)">
-      🚀 Create App
-    </button>
-  </div>
-</nav>
+<header>
+    <h1>⚡ Hynat Playground</h1>
+    <p>Explore and test native Android features</p>
+</header>
 
 <div class="container">
 
-<!-- DOCUMENTATION -->
+<input class="search"
+       id="search"
+       placeholder="Search features..."
+       oninput="searchFeatures()">
 
-<div id="docs" class="page active">
-
-  <div class="doc-section">
-    <h3>1. Quick Setup <span class="badge">CDN</span></h3>
-
-    <p>Add this script to your website's head section:</p>
-
-    <button class="copy-btn" onclick="copyText('code1')">
-      Copy
-    </button>
-
-    <pre id="code1">&lt;script src="https://YOUR_USERNAME.github.io/hybridjs/hybrid.js"&gt;&lt;/script&gt;</pre>
-  </div>
-
-  <div class="doc-section">
-    <h3>2. Native Toast <span class="badge">Hybrid.toast()</span></h3>
-    <button class="copy-btn" onclick="copyText('code2')">Copy</button>
-    <pre id="code2">Hybrid.toast("Order placed successfully!");</pre>
-  </div>
-
-  <div class="doc-section">
-    <h3>3. Device Vibration <span class="badge">Hybrid.vibrate()</span></h3>
-    <button class="copy-btn" onclick="copyText('code3')">Copy</button>
-    <pre id="code3">Hybrid.vibrate(200);</pre>
-  </div>
-
-  <div class="doc-section">
-    <h3>4. Native Share <span class="badge">Hybrid.share()</span></h3>
-    <button class="copy-btn" onclick="copyText('code4')">Copy</button>
-    <pre id="code4">Hybrid.share("Check out my app", "https://example.com");</pre>
-  </div>
-
-  <div class="doc-section">
-    <h3>5. Native Alert <span class="badge">Hybrid.alert()</span></h3>
-    <button class="copy-btn" onclick="copyText('code5')">Copy</button>
-    <pre id="code5">Hybrid.alert("Payment Done", "Thank you!");</pre>
-  </div>
-
-  <div class="doc-section">
-    <h3>6. Native Notification <span class="badge">Hybrid.notify()</span></h3>
-    <button class="copy-btn" onclick="copyText('code6')">Copy</button>
-    <pre id="code6">Hybrid.notify("New Order", "You received a new order!");</pre>
-  </div>
+<div id="features"></div>
 
 </div>
 
-<!-- APP BUILDER -->
+<footer>
+    Hynat Native SDK · Feature Testing Playground
+</footer>
 
-<div id="builder" class="page">
-
-  <div class="builder-card">
-
-    <h2 style="margin-top:0;color:#38bdf8">
-      Build Your Android App
-    </h2>
-
-    <p style="color:#94a3b8;font-size:14px;margin-bottom:25px">
-      Enter your website details to request your Android app.
-    </p>
-
-    <form id="buildForm">
-
-      <label>Website URL</label>
-
-      <input
-        type="url"
-        id="siteUrl"
-        placeholder="https://yourwebsite.com"
-        required
-      >
-
-      <label>App Name</label>
-
-      <input
-        type="text"
-        id="appName"
-        placeholder="My Awesome App"
-        maxlength="40"
-        required
-      >
-
-      <button class="primary-btn" type="submit">
-        Create Android App →
-      </button>
-
-    </form>
-
-    <div id="status"></div>
-
-    <p class="note">
-      Your build request will be submitted through GitHub.
-      You may need to sign in to GitHub and submit the issue.
-    </p>
-
-  </div>
-</div>
-
-</div>
+<script src="hynat.js"></script>
 
 <script>
 
-// IMPORTANT: Change these values
-const CONFIG = {
-  githubOwner: "YOUR_USERNAME",
-  githubRepo: "YOUR_REPOSITORY"
-};
+const groups = [
 
-// TAB SWITCHING
+{
+    name: "Device & System",
+    items: [
+        ["Toast","toast","Show Android toast message"],
+        ["Vibration","vibrate","Vibrate the device"],
+        ["Device Info","deviceInfo","Get device information"],
+        ["Battery","battery","Read battery information"],
+        ["Network Status","networkStatus","Check network connection"],
+        ["Flashlight","flashlight","Control flashlight"],
+        ["Fullscreen","fullscreen","Enable fullscreen"],
+        ["Keep Screen Awake","keepScreenAwake","Keep display awake"],
+        ["Status Bar","statusBar","Control status bar"],
+        ["Orientation","orientation","Change screen orientation"]
+    ]
+},
 
-function switchTab(tabId,btn){
+{
+    name: "Camera & Media",
+    items: [
+        ["Camera","camera","Open native camera"],
+        ["Gallery Picker","gallery","Select an image"],
+        ["Video Capture","videoCapture","Record a video"],
+        ["Audio Recording","audioRecord","Record audio"],
+        ["Speech Recognition","speechRecognition","Convert speech to text"],
+        ["Text To Speech","speak","Speak text"],
+        ["QR Scanner","scanQR","Scan a QR code"],
+        ["File Download","downloadFile","Download a file"]
+    ]
+},
 
-  document.querySelectorAll(".page")
-    .forEach(p=>p.classList.remove("active"));
+{
+    name: "Apps & Communication",
+    items: [
+        ["Installed Apps List","appList","Get installed apps"],
+        ["Open Other Apps","openApp","Launch another app"],
+        ["Notifications","notify","Show notification"],
+        ["Share","share","Share content"],
+        ["SMS Composer","sms","Open SMS composer"],
+        ["Call Dialer","dial","Open phone dialer"],
+        ["Email Composer","email","Open email composer"],
+        ["Contacts Picker","contacts","Choose a contact"],
+        ["Clipboard","clipboard","Copy text"],
+        ["Open URL","openUrl","Open a website"]
+    ]
+},
 
-  document.querySelectorAll(".tab-btn")
-    .forEach(b=>b.classList.remove("active"));
-
-  document.getElementById(tabId)
-    .classList.add("active");
-
-  btn.classList.add("active");
+{
+    name: "Advanced",
+    items: [
+        ["GPS Location","getLocation","Get current location"],
+        ["Biometric Authentication","biometric","Authenticate user"],
+        ["Calendar Event","calendarEvent","Create calendar event"],
+        ["Native Dialog","dialog","Show Android dialog"],
+        ["File Picker","pickFile","Choose a file"],
+        ["Permission Manager","requestPermission","Request permission"]
+    ]
 }
 
+];
 
-// COPY CODE
+function makeCode(api) {
 
-async function copyText(id){
+    const examples = {
+        toast: 'Hynat.toast("Hello Android!");',
+        vibrate: 'Hynat.vibrate(500);',
+        deviceInfo: 'Hynat.deviceInfo();',
+        battery: 'Hynat.battery();',
+        networkStatus: 'Hynat.networkStatus();',
+        flashlight: 'Hynat.flashlight(true);',
+        fullscreen: 'Hynat.fullscreen();',
+        keepScreenAwake: 'Hynat.keepScreenAwake(true);',
+        statusBar: 'Hynat.statusBar(false);',
+        orientation: 'Hynat.orientation("portrait");',
+        camera: 'Hynat.camera();',
+        gallery: 'Hynat.gallery();',
+        videoCapture: 'Hynat.videoCapture();',
+        audioRecord: 'Hynat.audioRecord();',
+        speechRecognition: 'Hynat.speechRecognition();',
+        speak: 'Hynat.speak("Hello!");',
+        scanQR: 'Hynat.scanQR();',
+        downloadFile: 'Hynat.downloadFile("https://example.com/file.pdf");',
+        appList: 'Hynat.appList();',
+        openApp: 'Hynat.openApp("com.example.app");',
+        notify: 'Hynat.notify("Title", "Message");',
+        share: 'Hynat.share("Hello!");',
+        sms: 'Hynat.sms("9876543210", "Hello");',
+        dial: 'Hynat.dial("9876543210");',
+        email: 'Hynat.email("hello@example.com");',
+        contacts: 'Hynat.contacts();',
+        clipboard: 'Hynat.clipboard("Copied text");',
+        openUrl: 'Hynat.openUrl("https://example.com");',
+        getLocation: 'Hynat.getLocation();',
+        biometric: 'Hynat.biometric();',
+        calendarEvent: 'Hynat.calendarEvent("My Event");',
+        dialog: 'Hynat.dialog("Hello Android!");',
+        pickFile: 'Hynat.pickFile();',
+        requestPermission: 'Hynat.requestPermission("camera");'
+    };
 
-  const text = document.getElementById(id).textContent;
-
-  try{
-    await navigator.clipboard.writeText(text);
-    alert("Code copied successfully!");
-  }
-  catch(e){
-
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    document.body.appendChild(textarea);
-    textarea.select();
-
-    document.execCommand("copy");
-    textarea.remove();
-
-    alert("Code copied!");
-  }
+    return examples[api] || "";
 }
 
+function render() {
 
-// CREATE ANDROID APP REQUEST
+    const root = document.getElementById("features");
+    root.innerHTML = "";
 
-document.getElementById("buildForm")
-.addEventListener("submit",function(e){
+    groups.forEach(group => {
 
-  e.preventDefault();
+        const heading = document.createElement("div");
+        heading.className = "category";
+        heading.textContent = group.name;
+        root.appendChild(heading);
 
-  const urlInput = document.getElementById("siteUrl").value.trim();
-  const appName = document.getElementById("appName").value.trim();
-  const status = document.getElementById("status");
+        group.items.forEach(item => {
 
-  let website;
+            const [name, api, description] = item;
 
-  try{
-    website = new URL(urlInput);
-  }
-  catch(e){
-    status.textContent = "Please enter a valid website URL.";
-    return;
-  }
+            const card = document.createElement("div");
+            card.className = "feature";
+            card.dataset.name = name.toLowerCase();
 
-  if(!["http:","https:"].includes(website.protocol)){
-    status.textContent = "Only HTTP and HTTPS URLs are supported.";
-    return;
-  }
+            const title = document.createElement("h3");
+            title.textContent = "⚙ " + name;
 
-  if(!appName){
-    status.textContent = "Please enter an app name.";
-    return;
-  }
+            const desc = document.createElement("p");
+            desc.textContent = description;
 
-  if(
-    CONFIG.githubOwner === "YOUR_USERNAME" ||
-    CONFIG.githubRepo === "YOUR_REPOSITORY"
-  ){
-    status.textContent = "Please configure your GitHub repository first.";
-    return;
-  }
+            const run = document.createElement("button");
+            run.textContent = "Run Feature";
 
-  const requestId = crypto.randomUUID();
+            const codeButton = document.createElement("button");
+            codeButton.textContent = "Show Code";
+            codeButton.style.marginLeft = "8px";
+            codeButton.style.background = "#293750";
 
-  const request = {
-    request_id: requestId,
-    app_name: appName,
-    website_url: website.href,
-    requested_at: new Date().toISOString(),
-    platform: "Android",
-    sdk: "HybridJS"
-  };
+            const code = document.createElement("div");
+            code.className = "code";
+            code.textContent = makeCode(api);
 
-  const title = "BUILD | " + appName;
+            const result = document.createElement("div");
+            result.className = "result";
 
-  const body = [
-    "## HybridJS Build Request",
-    "",
-    "```json",
-    JSON.stringify(request,null,2),
-    "```",
-    "",
-    "Please build the Android application using the HybridJS build workflow."
-  ].join("\n");
+            run.onclick = () => execute(api, result);
 
-  const githubUrl =
-    "https://github.com/" +
-    CONFIG.githubOwner + "/" +
-    CONFIG.githubRepo +
-    "/issues/new?title=" +
-    encodeURIComponent(title) +
-    "&body=" +
-    encodeURIComponent(body) +
-    "&labels=" +
-    encodeURIComponent("build-request");
+            codeButton.onclick = () => {
+                code.style.display =
+                    code.style.display === "block"
+                    ? "none" : "block";
+            };
 
-  status.textContent = "Opening GitHub build request...";
+            card.append(
+                title, desc, run, codeButton, code, result
+            );
 
-  window.location.href = githubUrl;
+            root.appendChild(card);
+        });
+    });
+}
 
-});
+function execute(api, result) {
+
+    try {
+
+        if (!window.Hynat ||
+            typeof window.Hynat[api] !== "function") {
+
+            result.textContent =
+                "⚠ Native API not implemented in this APK yet.";
+
+            return;
+        }
+
+        const sdk = window.Hynat;
+
+        const tests = {
+            toast: () => sdk.toast("Hello from Hynat!"),
+            vibrate: () => sdk.vibrate(500),
+            deviceInfo: () => sdk.deviceInfo(),
+            battery: () => sdk.battery(),
+            networkStatus: () => sdk.networkStatus(),
+            flashlight: () => sdk.flashlight(true),
+            fullscreen: () => sdk.fullscreen(),
+            keepScreenAwake: () => sdk.keepScreenAwake(true),
+            statusBar: () => sdk.statusBar(false),
+            orientation: () => sdk.orientation("portrait"),
+            camera: () => sdk.camera(),
+            gallery: () => sdk.gallery(),
+            videoCapture: () => sdk.videoCapture(),
+            audioRecord: () => sdk.audioRecord(),
+            speechRecognition: () => sdk.speechRecognition(),
+            speak: () => sdk.speak("Hello from Hynat!"),
+            scanQR: () => sdk.scanQR(),
+            downloadFile: () => sdk.downloadFile("https://example.com/file.pdf"),
+            appList: () => sdk.appList(),
+            openApp: () => sdk.openApp("com.example.app"),
+            notify: () => sdk.notify("Hynat", "Test notification"),
+            share: () => sdk.share("Hello from Hynat!"),
+            sms: () => sdk.sms("", "Hello"),
+            dial: () => sdk.dial(""),
+            email: () => sdk.email(""),
+            contacts: () => sdk.contacts(),
+            clipboard: () => sdk.clipboard("Hynat test"),
+            openUrl: () => sdk.openUrl("https://example.com"),
+            getLocation: () => sdk.getLocation(),
+            biometric: () => sdk.biometric(),
+            calendarEvent: () => sdk.calendarEvent("Hynat Event"),
+            dialog: () => sdk.dialog("Hynat test"),
+            pickFile: () => sdk.pickFile(),
+            requestPermission: () => sdk.requestPermission("camera")
+        };
+
+        const output = tests[api]();
+
+        result.textContent =
+            output === undefined
+            ? "✓ Command sent. Check Android response."
+            : "✓ Result: " + JSON.stringify(output);
+
+    } catch (error) {
+        result.textContent = "Error: " + error.message;
+    }
+}
+
+function searchFeatures() {
+
+    const value = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".feature").forEach(card => {
+        card.style.display =
+            card.dataset.name.includes(value)
+            ? "block" : "none";
+    });
+}
+
+render();
 
 </script>
 
 </body>
-    </html>
-    
+</html>
