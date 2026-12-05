@@ -553,10 +553,7 @@ document.getElementById("status").textContent=
  window.HynatNative
  ? "Hynat Native Bridge detected"
  : "Hynat Native Bridge not detected. Open this page inside your Hynat Android app.";
-</script>
 
-</body>
-</html>
 r.clipboard.writeText(text)
 .then(()=>status("Copied!"))
 .catch(()=>fallback(text));
