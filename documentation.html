@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hynat Permissions Documentation</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0d1117;color:#e6edf3;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px;background:#161b22;
+ border-bottom:1px solid #30363d
+}
+header h2{margin:0}
+header p{color:#8b949e;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.card{
+ background:#161b22;border:1px solid #30363d;
+ border-radius:12px;padding:15px;margin-bottom:12px
+}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px
+}
+.name{font-weight:bold;font-size:15px}
+.desc{font-size:13px;color:#aab2c5;margin:9px 0}
+.code{
+ background:#0d1117;padding:11px;border-radius:7px;
+ font-size:12px;overflow-wrap:anywhere;color:#8db4ff
+}
+button{
+ border:0;border-radius:7px;padding:9px 13px;
+ background:#527cff;color:white;font-weight:bold;
+ cursor:pointer
+}
+button:active{opacity:.7}
+.copyall{
+ width:100%;padding:15px;font-size:15px;
+ margin-bottom:16px
+}
+.tag{
+ font-size:10px;padding:4px 7px;border-radius:5px;
+ background:#30363d;color:#c9d1d9
+}
+.search{
+ width:100%;padding:13px;margin-bottom:15px;
+ background:#161b22;color:white;
+ border:1px solid #30363d;border-radius:8px
+}
+#status{font-size:12px;color:#70d69a;margin-bottom:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Hynat Permissions Documentation</h2>
+<p>Android Native Permissions Reference</p>
+</header>
+
+<main>
+
+<button class="copyall" onclick="copyAll()">
+Copy All Permissions
+</button>
+
+<input class="search" id="search"
+placeholder="Search permission..."
+oninput="filterItems()">
+
+<div id="status"></div>
+<div id="list"></div>
+
+</main>
+
+<script>
+
+const permissions=[
+
+["INTERNET","इंटरनेट कनेक्शन और वेबसाइट लोड करने के लिए।"],
+["ACCESS_NETWORK_STATE","इंटरनेट और नेटवर्क कनेक्शन की स्थिति जानने के लिए।"],
+["ACCESS_WIFI_STATE","वाई-फाई कनेक्शन की जानकारी के लिए।"],
+
+["CAMERA","कैमरा इस्तेमाल करने के लिए।"],
+["RECORD_AUDIO","माइक्रोफ़ोन से ऑडियो रिकॉर्ड करने के लिए।"],
+
+["ACCESS_FINE_LOCATION","सटीक जीपीएस लोकेशन प्राप्त करने के लिए।"],
+["ACCESS_COARSE_LOCATION","अनुमानित लोकेशन प्राप्त करने के लिए।"],
+
+["VIBRATE","मोबाइल को वाइब्रेट करने के लिए।"],
+["POST_NOTIFICATIONS","नोटिफिकेशन दिखाने के लिए।"],
+
+["READ_CONTACTS","कॉन्टैक्ट पढ़ने के लिए।"],
+["WRITE_CONTACTS","कॉन्टैक्ट जोड़ने या बदलने के लिए।"],
+
+["CALL_PHONE","फोन कॉल शुरू करने के लिए।"],
+["READ_PHONE_STATE","फोन की स्थिति से संबंधित जानकारी के लिए।"],
+
+["SEND_SMS","एसएमएस भेजने के लिए।"],
+["RECEIVE_SMS","एसएमएस प्राप्त करने के लिए।"],
+["READ_SMS","एसएमएस पढ़ने के लिए।"],
+
+["READ_CALENDAR","कैलेंडर इवेंट पढ़ने के लिए।"],
+["WRITE_CALENDAR","कैलेंडर इवेंट जोड़ने या बदलने के लिए।"],
+
+["READ_EXTERNAL_STORAGE","पुराने Android संस्करणों में बाहरी स्टोरेज पढ़ने के लिए।"],
+["WRITE_EXTERNAL_STORAGE","पुराने Android संस्करणों में स्टोरेज में लिखने के लिए।"],
+
+["READ_MEDIA_IMAGES","मीडिया में मौजूद तस्वीरें पढ़ने के लिए।"],
+["READ_MEDIA_VIDEO","मीडिया में मौजूद वीडियो पढ़ने के लिए।"],
+["READ_MEDIA_AUDIO","मीडिया में मौजूद ऑडियो पढ़ने के लिए।"],
+["READ_MEDIA_VISUAL_USER_SELECTED","यूज़र द्वारा चुनी गई तस्वीरों और वीडियो तक पहुँचने के लिए।"],
+
+["USE_BIOMETRIC","बायोमेट्रिक प्रमाणीकरण के लिए।"],
+["USE_FINGERPRINT","पुराने Android संस्करणों में फिंगरप्रिंट प्रमाणीकरण के लिए।"],
+
+["WAKE_LOCK","डिवाइस को स्लीप मोड में जाने से रोकने के लिए।"],
+
+["BLUETOOTH","पुराने Android संस्करणों में ब्लूटूथ इस्तेमाल करने के लिए।"],
+["BLUETOOTH_ADMIN","पुराने Android संस्करणों में ब्लूटूथ डिवाइस खोजने और सेटिंग बदलने के लिए।"],
+["BLUETOOTH_CONNECT","ब्लूटूथ डिवाइस से कनेक्ट होने के लिए।"],
+
+["RECEIVE_BOOT_COMPLETED","डिवाइस रीस्टार्ट होने के बाद बूट इवेंट प्राप्त करने के लिए।"]
+
+];
+
+const prefix="android.permission.";
+
+function permissionCode(name){
+let extra="";
+
+if(name==="READ_EXTERNAL_STORAGE")
+extra=' android:maxSdkVersion="32"';
+
+if(name==="WRITE_EXTERNAL_STORAGE")
+extra=' android:maxSdkVersion="28"';
+
+if(name==="BLUETOOTH" || name==="BLUETOOTH_ADMIN")
+extra=' android:maxSdkVersion="30"';
+
+return '<uses-permission android:name="'+prefix+name+'"'+extra+'/>';
+}
+
+function render(items){
+
+const list=document.getElementById("list");
+list.innerHTML="";
+
+items.forEach(([name,description])=>{
+
+const card=document.createElement("div");
+card.className="card";
+
+const code=permissionCode(name);
+
+card.innerHTML=`
+<div class="top">
+<div class="name">${name}</div>
+<span class="tag">Android</span>
+</div>
+
+<div class="desc">${description}</div>
+
+<div class="code"></div>
+
+<div style="text-align:right;margin-top:10px">
+<button>Copy</button>
+</div>
+`;
+
+card.querySelector(".code").textContent=code;
+
+card.querySelector("button").onclick=()=>{
+copyText(code);
+};
+
+list.appendChild(card);
+
+});
+
+}
+
+function copyText(text){
+
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(text)
+.then(()=>showStatus("Copied successfully!"))
+.catch(()=>fallbackCopy(text));
+}else{
+fallbackCopy(text);
+}
+
+}
+
+function fallbackCopy(text){
+
+const area=document.createElement("textarea");
+area.value=text;
+area.style.position="fixed";
+area.style.opacity="0";
+document.body.appendChild(area);
+area.select();
+
+try{
+document.execCommand("copy");
+showStatus("Copied successfully!");
+}catch(e){
+showStatus("Copy failed");
+}
+
+area.remove();
+}
+
+function copyAll(){
+
+const text=permissions.map(([name])=>
+permissionCode(name)
+).join("\n");
+
+copyText(text);
+}
+
+function filterItems(){
+
+const query=document.getElementById("search")
+.value.toLowerCase();
+
+render(permissions.filter(([name,desc])=>
+name.toLowerCase().includes(query) ||
+desc.toLowerCase().includes(query)
+));
+
+}
+
+function showStatus(message){
+document.getElementById("status").textContent=message;
+}
+
+render(permissions);
+
+</script>
+</body>
+  </html>
+  
