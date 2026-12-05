@@ -3,436 +3,561 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hynat JavaScript API</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hynat Native API Documentation</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial}
-header{padding:22px;background:#161b22;border-bottom:1px solid #30363d}
-header h2{margin:0}
-header p{color:#8b949e;font-size:13px}
-main{max-width:850px;margin:auto;padding:16px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px;margin-bottom:13px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h3{font-size:16px;margin:0}
-p{font-size:13px;color:#aab2c5;line-height:1.6}
-pre{background:#090d13;padding:13px;border-radius:8px;overflow:auto;color:#8db4ff;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-button{border:0;border-radius:7px;padding:10px 13px;background:#527cff;color:white;font-weight:bold}
-.run{background:#238636}
-.search{width:100%;padding:13px;margin:15px 0;background:#161b22;color:white;border:1px solid #30363d;border-radius:8px}
-.tag{font-size:10px;background:#30363d;padding:5px 8px;border-radius:6px}
-#status{color:#70d69a;font-size:12px}
+body{
+ margin:0;background:#101114;color:#eee;
+ font-family:Arial,sans-serif;padding:18px
+}
+header{margin-bottom:22px}
+h1{font-size:26px;margin-bottom:6px}
+.sub{color:#999;font-size:14px}
+#status{
+ padding:13px;background:#1b1d22;
+ border:1px solid #333;border-radius:10px;
+ margin:15px 0;color:#bbb
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:14px
+}
+.card{
+ background:#1a1c21;border:1px solid #303238;
+ border-radius:13px;padding:15px
+}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{font-size:13px;color:#aaa;min-height:32px}
+.tag{
+ display:inline-block;font-size:11px;
+ padding:5px 8px;border-radius:5px;
+ background:#30333b;color:#ccc;margin-bottom:10px
+}
+pre{
+ white-space:pre-wrap;word-break:break-word;
+ background:#101114;padding:11px;border-radius:8px;
+ font-size:12px;color:#b7d8ff;max-height:150px;
+ overflow:auto
+}
+.actions{display:flex;gap:8px;margin-top:12px}
+button{
+ border:0;padding:10px 13px;border-radius:7px;
+ font-weight:bold;cursor:pointer
+}
+.execute{background:#6c63ff;color:white;flex:1}
+.copy{background:#30333b;color:white}
+button:active{transform:scale(.97)}
+#output{
+ position:sticky;bottom:10px;background:#24262d;
+ border:1px solid #444;border-radius:10px;
+ padding:13px;margin-top:20px;
+ white-space:pre-wrap;word-break:break-word;
+ font-size:13px;max-height:180px;overflow:auto
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h2>Hynat JavaScript API</h2>
-<p>Control Android Native Features From Your Website</p>
+<h1>Hynat Native API</h1>
+<div class="sub">JavaScript to Android Feature Documentation</div>
 </header>
 
-<main>
+<div id="status">Checking Hynat Native Bridge...</div>
 
-<div class="card">
-<h3>Getting Started</h3>
-<p>Hynat ऐप में वेबसाइट JavaScript से Native Android फीचर चलाने के लिए HynatNative API इस्तेमाल करो।</p>
-<pre id="intro">if (window.HynatNative) {
-    HynatNative.toast("Hynat Connected!");
-}</pre>
-<button onclick="copy('intro')">Copy Code</button>
-</div>
+<div class="grid" id="features"></div>
 
-<input class="search" id="search" placeholder="Search API..." oninput="filter()">
-<div id="status"></div>
-<div id="apis"></div>
-
-<div class="card">
-<h3>Important</h3>
-<p>यह API केवल उस Android ऐप में चलेगी जिसमें HynatNative Java Bridge मौजूद है। सामान्य ब्राउज़र में Native API उपलब्ध नहीं होगी।</p>
-</div>
-
-</main>
+<div id="output">Execution output will appear here.</div>
 
 <script>
-const apis=[
+const output = document.getElementById("output");
+
+function log(message){
+ output.textContent = String(message);
+}
+
+function native(name,...args){
+ if(window.HynatNative &&
+ typeof window.HynatNative[name] === "function"){
+  return window.HynatNative[name](...args);
+ }
+ throw new Error("Native method not available: " + name);
+}
+
+function unavailable(name){
+ log(name + " requires additional native Java implementation.");
+ alert(name + " requires additional native Java implementation.");
+}
+
+const features = [
 
 {
 name:"Toast",
-desc:"Android स्क्रीन पर छोटा संदेश दिखाता है।",
-code:`HynatNative.toast("Hello User!");`,
-status:"Implemented"
+desc:"Show Android toast message.",
+tag:"Native",
+code:'HynatNative.toast("Hello from Hynat");',
+run:()=>native("toast","Hello from Hynat")
 },
 
 {
 name:"Alert",
-desc:"Android Native Alert Dialog दिखाता है।",
-code:`HynatNative.alert("Welcome to Hynat!");`,
-status:"Implemented"
+desc:"Show native alert dialog.",
+tag:"Native",
+code:'HynatNative.alert("Hello");',
+run:()=>native("alert","Hello from Hynat")
 },
 
 {
 name:"Vibration",
-desc:"मोबाइल को निर्धारित समय तक वाइब्रेट करता है। समय मिलीसेकंड में है।",
-code:`HynatNative.vibrate(500);`,
-status:"Implemented"
+desc:"Vibrate the Android device.",
+tag:"Native",
+code:'HynatNative.vibrate(500);',
+run:()=>native("vibrate",500)
 },
 
 {
 name:"Share",
-desc:"Android का Native Share Menu खोलता है।",
-code:`HynatNative.share("Check out my website!");`,
-status:"Implemented"
+desc:"Open Android share menu.",
+tag:"Native",
+code:'HynatNative.share("Hello World");',
+run:()=>native("share","Hello from Hynat")
 },
 
 {
 name:"Notification",
-desc:"Android Notification दिखाता है।",
-code:`HynatNative.notify(
-    "New Message",
-    "You have a new message!"
-);`,
-status:"Implemented"
+desc:"Send Android notification.",
+tag:"Native",
+code:'HynatNative.notify("Hynat","Test Notification");',
+run:()=>native("notify","Hynat","Test Notification")
 },
 
 {
 name:"Exit",
-desc:"Android ऐप बंद करता है।",
-code:`HynatNative.exit();`,
-status:"Implemented"
+desc:"Close the Android application.",
+tag:"Native",
+code:'HynatNative.exit();',
+run:()=>{
+ if(confirm("Close application?")) native("exit");
+}
 },
 
 {
 name:"Device Info",
-desc:"डिवाइस का नाम, मॉडल और Android संस्करण पढ़ने के लिए।",
-code:`// अभी Java Bridge में लागू नहीं है`,
-status:"Not Implemented"
+desc:"Get browser and device information.",
+tag:"Web API",
+code:'console.log(navigator.userAgent);',
+run:()=>log("User Agent:\n"+navigator.userAgent)
 },
 
 {
 name:"Battery",
-desc:"बैटरी प्रतिशत और चार्जिंग स्थिति प्राप्त करने के लिए।",
-code:`// अभी Java Bridge में लागू नहीं है`,
-status:"Not Implemented"
+desc:"Read battery information.",
+tag:"Web API",
+code:'navigator.getBattery().then(b=>console.log(b.level));',
+run:async()=>{
+ if(!navigator.getBattery) throw new Error("Battery API unavailable");
+ const b=await navigator.getBattery();
+ log("Battery: "+Math.round(b.level*100)+"%\nCharging: "+b.charging);
+}
 },
 
 {
 name:"Network",
-desc:"नेटवर्क कनेक्शन की जानकारी प्राप्त करने के लिए।",
-code:`// अभी Java Bridge में लागू नहीं है`,
-status:"Not Implemented"
+desc:"Check internet connection status.",
+tag:"Web API",
+code:'console.log(navigator.onLine);',
+run:()=>log("Online: "+navigator.onLine)
 },
 
 {
 name:"Fullscreen",
-desc:"ऐप को फुलस्क्रीन मोड में चलाने के लिए।",
-code:`// अभी Java Bridge में लागू नहीं है`,
-status:"Not Implemented"
+desc:"Enter fullscreen mode.",
+tag:"Web API",
+code:'document.documentElement.requestFullscreen();',
+run:async()=>{
+ await document.documentElement.requestFullscreen();
+ log("Fullscreen activated");
+}
 },
 
 {
 name:"Status Bar",
-desc:"Android Status Bar का रंग और दिखने की स्थिति बदलने के लिए।",
-code:`// अभी Java Bridge में लागू नहीं है`,
-status:"Not Implemented"
+desc:"Change Android status bar appearance.",
+tag:"Native Required",
+code:'// Requires Android Java implementation',
+run:()=>unavailable("Status Bar")
 },
 
 {
 name:"Orientation",
-desc:"स्क्रीन को Portrait या Landscape में बदलने के लिए।",
-code:`// अभी Java Bridge में लागू नहीं है`,
-status:"Not Implemented"
+desc:"Lock screen orientation.",
+tag:"Web API",
+code:'screen.orientation.lock("portrait");',
+run:async()=>{
+ if(!screen.orientation?.lock) throw new Error("Orientation API unavailable");
+ await screen.orientation.lock("portrait");
+ log("Orientation locked");
+}
 },
 
 {
 name:"Camera",
-desc:"वेबसाइट से कैमरा खोलने के लिए Web API।",
-code:`navigator.mediaDevices.getUserMedia({
-    video: true
-}).then(stream => {
-    document.querySelector("video").srcObject = stream;
-}).catch(error => console.log(error));`,
-status:"Web API"
+desc:"Open camera and capture photo.",
+tag:"Web API",
+code:'navigator.mediaDevices.getUserMedia({video:true});',
+run:async()=>{
+ const stream=await navigator.mediaDevices.getUserMedia({video:true});
+ const video=document.createElement("video");
+ video.srcObject=stream;
+ video.autoplay=true;
+ video.playsInline=true;
+ video.style.width="100%";
+ output.replaceChildren(video);
+}
 },
 
 {
 name:"Gallery",
-desc:"यूज़र से फोटो चुनवाने के लिए।",
-code:`const input = document.createElement("input");
-input.type = "file";
-input.accept = "image/*";
-input.onchange = event => {
-    console.log(event.target.files[0]);
-};
-input.click();`,
-status:"Web API"
+desc:"Select an image from gallery.",
+tag:"Web API",
+code:'// Opens image picker',
+run:()=>{
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept="image/*";
+ input.onchange=()=>{
+  const file=input.files[0];
+  if(file) log("Selected: "+file.name);
+ };
+ input.click();
+}
 },
 
 {
 name:"Video",
-desc:"वेबसाइट में वीडियो चलाने के लिए।",
-code:`const video = document.createElement("video");
-video.controls = true;
-video.src = "video.mp4";
-document.body.appendChild(video);`,
-status:"Web API"
+desc:"Select a video file.",
+tag:"Web API",
+code:'// Opens video picker',
+run:()=>{
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept="video/*";
+ input.onchange=()=>{
+  if(input.files[0]) log("Selected: "+input.files[0].name);
+ };
+ input.click();
+}
 },
 
 {
 name:"Audio",
-desc:"माइक्रोफ़ोन से ऑडियो प्राप्त करने के लिए।",
-code:`navigator.mediaDevices.getUserMedia({
-    audio: true
-}).then(stream => {
-    console.log("Microphone started", stream);
-}).catch(error => console.log(error));`,
-status:"Web API"
+desc:"Select an audio file.",
+tag:"Web API",
+code:'// Opens audio picker',
+run:()=>{
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept="audio/*";
+ input.onchange=()=>{
+  if(input.files[0]) log("Selected: "+input.files[0].name);
+ };
+ input.click();
+}
 },
 
 {
 name:"Speech",
-desc:"Speech Recognition उपलब्ध होने पर आवाज़ को टेक्स्ट में बदलने के लिए।",
-code:`const recognition = new (
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition
-)();
-
-recognition.onresult = event => {
-    console.log(event.results[0][0].transcript);
-};
-
-recognition.start();`,
-status:"Web API"
+desc:"Convert speech to text.",
+tag:"Web API",
+code:'new SpeechRecognition().start();',
+run:()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR) throw new Error("Speech Recognition unavailable");
+ const recognition=new SR();
+ recognition.lang="en-IN";
+ recognition.onresult=e=>log(e.results[0][0].transcript);
+ recognition.onerror=e=>log("Speech error: "+e.error);
+ recognition.start();
+ log("Listening...");
+}
 },
 
 {
 name:"Text To Speech",
-desc:"वेबसाइट से टेक्स्ट को आवाज़ में पढ़वाने के लिए।",
-code:`const speech = new SpeechSynthesisUtterance("Hello User");
-speechSynthesis.speak(speech);`,
-status:"Web API"
+desc:"Speak text using device speech engine.",
+tag:"Web API",
+code:'speechSynthesis.speak(new SpeechSynthesisUtterance("Hello"));',
+run:()=>{
+ const utterance=new SpeechSynthesisUtterance("Hello from Hynat");
+ speechSynthesis.speak(utterance);
+ log("Speaking...");
+}
 },
 
 {
 name:"QR Scanner",
-desc:"कैमरा स्ट्रीम से QR पढ़ने के लिए BarcodeDetector समर्थित ब्राउज़र में।",
-code:`const detector = new BarcodeDetector({
-    formats: ["qr_code"]
-});
-
-// video एक चालू कैमरा video element है
-const codes = await detector.detect(video);
-console.log(codes);`,
-status:"Web API"
+desc:"Scan QR code using camera.",
+tag:"Web API",
+code:'new BarcodeDetector({formats:["qr_code"]});',
+run:async()=>{
+ if(!("BarcodeDetector" in window))
+  throw new Error("BarcodeDetector unavailable in this WebView");
+ const detector=new BarcodeDetector({formats:["qr_code"]});
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+ const video=document.createElement("video");
+ video.srcObject=stream;
+ video.autoplay=true;
+ video.playsInline=true;
+ output.replaceChildren(video);
+ const scan=async()=>{
+  try{
+   const codes=await detector.detect(video);
+   if(codes.length){
+    log("QR Result: "+codes[0].rawValue);
+    stream.getTracks().forEach(t=>t.stop());
+   }else requestAnimationFrame(scan);
+  }catch(e){log(e.message);}
+ };
+ video.onloadeddata=scan;
+}
 },
 
 {
 name:"Download",
-desc:"ब्राउज़र के माध्यम से फ़ाइल डाउनलोड करने के लिए।",
-code:`const a = document.createElement("a");
-a.href = "file.pdf";
-a.download = "file.pdf";
-a.click();`,
-status:"Web API"
+desc:"Download a file from a URL.",
+tag:"Web API",
+code:'// Download a file',
+run:()=>{
+ const url=prompt("Enter download URL:");
+ if(!url)return;
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="";
+ a.click();
+ log("Download requested");
+}
 },
 
 {
 name:"App List",
-desc:"इंस्टॉल किए गए ऐप्स की सूची प्राप्त करने के लिए।",
-code:`// Android Bridge में लागू नहीं है।
- // सामान्य वेबसाइट को ऐप सूची पढ़ने की अनुमति नहीं होती।`,
-status:"Not Implemented"
+desc:"Get installed Android applications.",
+tag:"Native Required",
+code:'// Requires Android package manager bridge',
+run:()=>unavailable("App List")
 },
 
 {
 name:"Open App",
-desc:"किसी दूसरे Android ऐप को खोलने के लिए।",
-code:`// Android Bridge में लागू नहीं है।`,
-status:"Not Implemented"
+desc:"Launch another installed application.",
+tag:"Native Required",
+code:'// Requires Android package launch bridge',
+run:()=>unavailable("Open App")
 },
 
 {
 name:"SMS",
-desc:"SMS ऐप खोलने के लिए।",
-code:`location.href = "sms:+911234567890?body=Hello";`,
-status:"Web API"
+desc:"Open SMS application with message.",
+tag:"Web API",
+code:'location.href="sms:?body=Hello";',
+run:()=>{
+ const number=prompt("Enter phone number (optional):")||"";
+ const body=encodeURIComponent("Hello from Hynat");
+ location.href="sms:"+number+"?body="+body;
+}
 },
 
 {
 name:"Phone Call",
-desc:"फोन डायलर खोलने के लिए।",
-code:`location.href = "tel:+911234567890";`,
-status:"Web API"
+desc:"Open phone dialer.",
+tag:"Web API",
+code:'location.href="tel:1234567890";',
+run:()=>{
+ const number=prompt("Enter phone number:");
+ if(number) location.href="tel:"+number;
+}
 },
 
 {
 name:"Email",
-desc:"ईमेल ऐप खोलने के लिए।",
-code:`location.href = "mailto:test@example.com?subject=Hello";`,
-status:"Web API"
+desc:"Open email application.",
+tag:"Web API",
+code:'location.href="mailto:test@example.com";',
+run:()=>{
+ location.href="mailto:?subject="+encodeURIComponent("Hello from Hynat");
+}
 },
 
 {
 name:"Contacts",
-desc:"यूज़र द्वारा चुने गए कॉन्टैक्ट को पढ़ने के लिए समर्थित ब्राउज़र में Contact Picker।",
-code:`if ("contacts" in navigator) {
-    const contacts = await navigator.contacts.select(
-        ["name", "tel"],
-        { multiple: true }
-    );
-    console.log(contacts);
-}`,
-status:"Web API"
+desc:"Pick a contact if supported.",
+tag:"Web API",
+code:'navigator.contacts.select(["name","tel"]);',
+run:async()=>{
+ if(!navigator.contacts?.select)
+  throw new Error("Contact Picker unavailable");
+ const contacts=await navigator.contacts.select(["name","tel"],{multiple:false});
+ log(JSON.stringify(contacts,null,2));
+}
 },
 
 {
 name:"Clipboard",
-desc:"क्लिपबोर्ड में टेक्स्ट कॉपी करने के लिए।",
-code:`await navigator.clipboard.writeText("Hello Hynat");`,
-status:"Web API"
+desc:"Copy text to clipboard.",
+tag:"Web API",
+code:'navigator.clipboard.writeText("Hello");',
+run:async()=>{
+ await navigator.clipboard.writeText("Hello from Hynat");
+ log("Text copied to clipboard");
+}
 },
 
 {
 name:"Open URL",
-desc:"किसी URL को खोलने के लिए।",
-code:`window.open("https://example.com", "_blank");`,
-status:"Web API"
+desc:"Open a website.",
+tag:"Web API",
+code:'window.open("https://google.com","_blank");',
+run:()=>{
+ const url=prompt("Enter website URL:");
+ if(url) window.open(url,"_blank");
+}
 },
 
 {
 name:"Location",
-desc:"यूज़र की लोकेशन प्राप्त करने के लिए।",
-code:`navigator.geolocation.getCurrentPosition(position => {
-    console.log(position.coords.latitude);
-    console.log(position.coords.longitude);
-});`,
-status:"Web API"
+desc:"Get current device location.",
+tag:"Web API",
+code:'navigator.geolocation.getCurrentPosition(console.log);',
+run:()=>new Promise((resolve,reject)=>{
+ if(!navigator.geolocation) return reject(new Error("Location unavailable"));
+ navigator.geolocation.getCurrentPosition(
+  p=>{
+   log("Latitude: "+p.coords.latitude+
+   "\nLongitude: "+p.coords.longitude);
+   resolve();
+  },
+  reject
+ );
+})
 },
 
 {
 name:"Biometric",
-desc:"Web Authentication API से समर्थित डिवाइस पर प्रमाणीकरण।",
-code:`// WebAuthn के लिए Server Challenge और Registration जरूरी है।`,
-status:"Web API"
+desc:"Authenticate using device biometrics.",
+tag:"Native Required",
+code:'// Requires Android BiometricPrompt implementation',
+run:()=>unavailable("Biometric")
 },
 
 {
 name:"Calendar",
-desc:"कैलेंडर इवेंट जोड़ने के लिए।",
-code:`// Android Bridge में लागू नहीं है।`,
-status:"Not Implemented"
+desc:"Create a calendar event.",
+tag:"Native Required",
+code:'// Requires Android Calendar Intent implementation',
+run:()=>unavailable("Calendar")
 },
 
 {
 name:"Dialog",
-desc:"वेबसाइट में सामान्य JavaScript Dialog दिखाने के लिए।",
-code:`alert("Hello!");
-confirm("Are you sure?");
-prompt("Enter your name");`,
-status:"Web API"
+desc:"Show JavaScript confirmation dialog.",
+tag:"Web API",
+code:'confirm("Continue?");',
+run:()=>log("User selected: "+confirm("Do you want to continue?"))
 },
 
 {
 name:"File Picker",
-desc:"यूज़र से फ़ाइल चुनवाने के लिए।",
-code:`const input = document.createElement("input");
-input.type = "file";
-input.onchange = e => console.log(e.target.files[0]);
-input.click();`,
-status:"Web API"
+desc:"Select any file.",
+tag:"Web API",
+code:'// Opens file picker',
+run:()=>{
+ const input=document.createElement("input");
+ input.type="file";
+ input.onchange=()=>{
+  if(input.files[0]) log("Selected: "+input.files[0].name);
+ };
+ input.click();
+}
 },
 
 {
 name:"Keep Awake",
-desc:"स्क्रीन को सोने से रोकने के लिए समर्थित ब्राउज़र में।",
-code:`let wakeLock = await navigator.wakeLock.request("screen");`,
-status:"Web API"
+desc:"Prevent screen from sleeping.",
+tag:"Web API",
+code:'navigator.wakeLock.request("screen");',
+run:async()=>{
+ if(!navigator.wakeLock) throw new Error("Wake Lock unavailable");
+ await navigator.wakeLock.request("screen");
+ log("Screen Wake Lock requested");
+}
+
 }
 
 ];
 
-function render(items){
+const container=document.getElementById("features");
 
-const root=document.getElementById("apis");
-root.innerHTML="";
+features.forEach((feature,index)=>{
+ const card=document.createElement("div");
+ card.className="card";
 
-items.forEach((api,index)=>{
+ const title=document.createElement("h3");
+ title.textContent=(index+1)+". "+feature.name;
 
-const card=document.createElement("div");
-card.className="card";
+ const tag=document.createElement("span");
+ tag.className="tag";
+ tag.textContent=feature.tag;
 
-const top=document.createElement("div");
-top.className="top";
+ const desc=document.createElement("p");
+ desc.textContent=feature.desc;
 
-const title=document.createElement("h3");
-title.textContent=api.name;
+ const pre=document.createElement("pre");
+ pre.textContent=feature.code;
 
-const badge=document.createElement("span");
-badge.className="tag";
-badge.textContent=api.status;
+ const actions=document.createElement("div");
+ actions.className="actions";
 
-top.append(title,badge);
+ const execute=document.createElement("button");
+ execute.className="execute";
+ execute.textContent="Execute";
 
-const desc=document.createElement("p");
-desc.textContent=api.desc;
+ execute.onclick=async()=>{
+  try{
+   log("Executing "+feature.name+"...");
+   await feature.run();
+  }catch(error){
+   log("Error: "+error.message);
+  }
+ };
 
-const pre=document.createElement("pre");
-pre.textContent=api.code;
-pre.id="api"+index;
+ const copy=document.createElement("button");
+ copy.className="copy";
+ copy.textContent="Copy Code";
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(feature.code);
+   log(feature.name+" code copied");
+  }catch(e){
+   log("Clipboard permission unavailable");
+  }
+ };
 
-const actions=document.createElement("div");
-actions.style.display="flex";
-actions.style.gap="8px";
-
-const copyBtn=document.createElement("button");
-copyBtn.textContent="Copy Code";
-copyBtn.onclick=()=>copy("api"+index);
-actions.appendChild(copyBtn);
-
-if(api.status==="Implemented"){
-const runBtn=document.createElement("button");
-runBtn.className="run";
-runBtn.textContent="Execute";
-runBtn.onclick=()=>execute(api.name);
-actions.appendChild(runBtn);
-}
-
-card.append(top,desc,pre,actions);
-root.appendChild(card);
-
+ actions.append(execute,copy);
+ card.append(title,tag,desc,pre,actions);
+ container.append(card);
 });
-}
 
-function execute(name){
+document.getElementById("status").textContent=
+ window.HynatNative
+ ? "Hynat Native Bridge detected"
+ : "Hynat Native Bridge not detected. Open this page inside your Hynat Android app.";
+</script>
 
-if(!window.HynatNative){
-alert("Hynat Android App में खोलो।");
-return;
-}
-
-const api=window.HynatNative;
-
-try{
-switch(name){
-case "Toast": api.toast("Hynat API Working!"); break;
-case "Alert": api.alert("Hynat Native Alert!"); break;
-case "Vibration": api.vibrate(500); break;
-case "Share": api.share("Hello from Hynat!"); break;
-case "Notification": api.notify("Hynat","Test Notification"); break;
-case "Exit":
-if(confirm("क्या ऐप बंद करना है?")) api.exit();
-break;
-}
-}catch(e){
-alert("Execution failed: "+e.message);
-}
-}
-
-function copy(id){
-
-const text=document.getElementById(id).textContent;
-
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(text)
+</body>
+</html>
+r.clipboard.writeText(text)
 .then(()=>status("Copied!"))
 .catch(()=>fallback(text));
 }else{
