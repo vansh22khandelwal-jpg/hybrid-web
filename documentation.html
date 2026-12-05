@@ -552,6 +552,7 @@ footer{
 <div id="toast"></div>
 
 <script>
+ /*
 const features = [
 ["Toast","Native","Show Android toast message.","HynatNative.toast('Hello from Hynat');"],
 ["Alert","Native","Show native alert dialog.","HynatNative.alert('Hello from Hynat');"],
@@ -780,7 +781,7 @@ function runFeature(i){
     return showResult("Selected: "+confirm("Do you want to continue?"));
 
    case "File Picker":
-    return picker("*/*");
+    return picker("*);
 
    case "Keep Awake":
     if(!navigator.wakeLock)throw Error("Wake Lock unavailable");
@@ -948,6 +949,674 @@ document.getElementById("menuBtn").onclick=()=>{
 
 makeNav();
 
+*/
+ 
+const features = [
+{
+name:"Toast",
+type:"Native",
+desc:"Android पर Toast message दिखाएँ।",
+code:`HynatNative.toast("Hello from Hynat");`,
+run:()=>native("toast","Hello from Hynat")
+},
+{
+name:"Alert",
+type:"Native",
+desc:"Android native alert dialog दिखाएँ।",
+code:`HynatNative.alert("Hello from Hynat");`,
+run:()=>native("alert","Hello from Hynat")
+},
+{
+name:"Vibration",
+type:"Native",
+desc:"डिवाइस को vibrate करें।",
+code:`HynatNative.vibrate(500);`,
+run:()=>native("vibrate",500)
+},
+{
+name:"Share",
+type:"Native",
+desc:"Android share menu खोलें।",
+code:`HynatNative.share("Hello from Hynat");`,
+run:()=>native("share","Hello from Hynat")
+},
+{
+name:"Notification",
+type:"Native",
+desc:"Android notification भेजें।",
+code:`HynatNative.notify("Hynat","Test Notification");`,
+run:()=>native("notify","Hynat","Test Notification")
+},
+{
+name:"Exit",
+type:"Native",
+desc:"Android application बंद करें।",
+code:`HynatNative.exit();`,
+run:()=>{
+ if(confirm("क्या ऐप बंद करना चाहते हैं?"))native("exit");
+}
+},
+{
+name:"Device Info",
+type:"Web API",
+desc:"डिवाइस और ब्राउज़र की जानकारी प्राप्त करें।",
+code:`console.log(navigator.userAgent);
+console.log(navigator.platform);
+console.log(navigator.language);`,
+run:()=>showResult(
+"User Agent: "+navigator.userAgent+
+"\nPlatform: "+navigator.platform+
+"\nLanguage: "+navigator.language
+)
+},
+{
+name:"Battery",
+type:"Web API",
+desc:"बैटरी की जानकारी प्राप्त करें।",
+code:`navigator.getBattery().then(battery => {
+ console.log("Level:", battery.level * 100 + "%");
+ console.log("Charging:", battery.charging);
+});`,
+run:async()=>{
+ if(!navigator.getBattery)throw Error("Battery API उपलब्ध नहीं है");
+ const b=await navigator.getBattery();
+ showResult("Battery: "+Math.round(b.level*100)+"%\nCharging: "+b.charging);
+}
+},
+{
+name:"Network",
+type:"Web API",
+desc:"इंटरनेट कनेक्शन की स्थिति देखें।",
+code:`console.log("Online:", navigator.onLine);
+console.log("Connection:", navigator.connection?.effectiveType);`,
+run:()=>showResult(
+"Online: "+navigator.onLine+
+"\nConnection: "+(navigator.connection?.effectiveType||"Unknown")
+)
+},
+{
+name:"Fullscreen",
+type:"Web API",
+desc:"वेबसाइट को Fullscreen में खोलें।",
+code:`document.documentElement.requestFullscreen();`,
+run:async()=>{
+ if(!document.documentElement.requestFullscreen)throw Error("Fullscreen उपलब्ध नहीं है");
+ await document.documentElement.requestFullscreen();
+ showResult("Fullscreen activated");
+}
+},
+{
+name:"Status Bar",
+type:"Native Required",
+desc:"Android status bar का रंग बदलें।",
+code:`// इसके लिए Android MainActivity.java में native method चाहिए`,
+run:()=>unavailable("Status Bar")
+},
+{
+name:"Orientation",
+type:"Web API",
+desc:"स्क्रीन को Portrait orientation में लॉक करें।",
+code:`screen.orientation.lock("portrait");`,
+run:async()=>{
+ if(!screen.orientation?.lock)throw Error("Orientation API उपलब्ध नहीं है");
+ await screen.orientation.lock("portrait");
+ showResult("Portrait orientation locked");
+}
+},
+{
+name:"Camera",
+type:"Web API",
+desc:"कैमरा खोलकर लाइव प्रीव्यू दिखाएँ।",
+code:`navigator.mediaDevices.getUserMedia({
+ video:true
+}).then(stream => {
+ const video = document.querySelector("video");
+ video.srcObject = stream;
+});`,
+run:async()=>{
+ if(!navigator.mediaDevices?.getUserMedia)throw Error("Camera API उपलब्ध नहीं है");
+ const stream=await navigator.mediaDevices.getUserMedia({video:true});
+ const video=document.createElement("video");
+ video.srcObject=stream;
+ video.autoplay=true;
+ video.playsInline=true;
+ video.style.width="100%";
+ video.style.borderRadius="8px";
+ showElement(video);
+}
+},
+{
+name:"Gallery",
+type:"Web API",
+desc:"Gallery से image चुनें और उसका preview देखें।",
+code:`const input = document.createElement("input");
+input.type = "file";
+input.accept = "image/*";
+input.onchange = () => {
+ const image = document.createElement("img");
+ image.src = URL.createObjectURL(input.files[0]);
+ image.style.width = "200px";
+ document.body.appendChild(image);
+};
+input.click();`,
+run:()=>pickFile("image/*",true)
+},
+{
+name:"Video",
+type:"Web API",
+desc:"डिवाइस से video चुनकर चलाएँ।",
+code:`const input = document.createElement("input");
+input.type = "file";
+input.accept = "video/*";
+input.onchange = () => {
+ const video = document.createElement("video");
+ video.src = URL.createObjectURL(input.files[0]);
+ video.controls = true;
+ video.style.width = "100%";
+ document.body.appendChild(video);
+};
+input.click();`,
+run:()=>pickFile("video/*",true)
+},
+{
+name:"Audio",
+type:"Web API",
+desc:"Audio file चुनकर चलाएँ।",
+code:`const input = document.createElement("input");
+input.type = "file";
+input.accept = "audio/*";
+input.onchange = () => {
+ const audio = new Audio(
+  URL.createObjectURL(input.files[0])
+ );
+ audio.controls = true;
+ document.body.appendChild(audio);
+};
+input.click();`,
+run:()=>pickFile("audio/*",true)
+},
+{
+name:"Speech",
+type:"Web API",
+desc:"आवाज़ को Text में बदलें।",
+code:`const SR = window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+const recognition = new SR();
+recognition.lang = "en-IN";
+
+recognition.onresult = e => {
+ console.log(e.results[0][0].transcript);
+};
+
+recognition.start();`,
+run:()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)throw Error("Speech Recognition उपलब्ध नहीं है");
+ const r=new SR();
+ r.lang="en-IN";
+ r.onresult=e=>showResult(e.results[0][0].transcript);
+ r.onerror=e=>showResult("Error: "+e.error);
+ r.start();
+ showResult("Listening...");
+}
+},
+{
+name:"Text To Speech",
+type:"Web API",
+desc:"Text को आवाज़ में बदलें।",
+code:`const speech = new SpeechSynthesisUtterance(
+ "Hello from Hynat"
+);
+speechSynthesis.speak(speech);`,
+run:()=>{
+ if(!window.speechSynthesis)throw Error("TTS उपलब्ध नहीं है");
+ speechSynthesis.speak(new SpeechSynthesisUtterance("Hello from Hynat"));
+ showResult("Speaking...");
+}
+},
+{
+name:"QR Scanner",
+type:"Web API",
+desc:"कैमरे से QR code स्कैन करें।",
+code:`const detector = new BarcodeDetector({
+ formats: ["qr_code"]
+});
+
+const stream = await navigator.mediaDevices
+ .getUserMedia({video:true});
+
+const video = document.createElement("video");
+video.srcObject = stream;
+await video.play();
+
+const codes = await detector.detect(video);
+console.log(codes);`,
+run:qrScan
+},
+{
+name:"Download",
+type:"Web API",
+desc:"URL से फाइल डाउनलोड करें।",
+code:`const link = document.createElement("a");
+link.href = "https://example.com/file.pdf";
+link.download = "file.pdf";
+link.click();`,
+run:()=>{
+ const url=prompt("Download URL डालें:");
+ if(!url)return;
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="";
+ a.click();
+ showResult("Download request sent");
+}
+},
+{
+name:"App List",
+type:"Native Required",
+desc:"इंस्टॉल किए गए Android apps की सूची प्राप्त करें।",
+code:`// Android PackageManager native implementation आवश्यक है`,
+run:()=>unavailable("App List")
+},
+{
+name:"Open App",
+type:"Native Required",
+desc:"दूसरा Android application खोलें।",
+code:`// Android Intent native implementation आवश्यक है`,
+run:()=>unavailable("Open App")
+},
+{
+name:"SMS",
+type:"Web API",
+desc:"SMS application खोलें।",
+code:`window.location.href =
+ "sms:?body=Hello from Hynat";`,
+run:()=>{
+ const number=prompt("Phone number:");
+ if(number)location.href="sms:"+number+"?body=Hello";
+}
+},
+{
+name:"Phone Call",
+type:"Web API",
+desc:"Phone dialer खोलें।",
+code:`window.location.href = "tel:1234567890";`,
+run:()=>{
+ const number=prompt("Phone number:");
+ if(number)location.href="tel:"+number;
+}
+},
+{
+name:"Email",
+type:"Web API",
+desc:"Email application खोलें।",
+code:`window.location.href =
+ "mailto:test@example.com?subject=Hello";`,
+run:()=>location.href="mailto:?subject=Hello%20from%20Hynat"
+},
+{
+name:"Contacts",
+type:"Web API",
+desc:"Contact Picker से contact चुनें।",
+code:`const contacts = await navigator.contacts.select(
+ ["name", "tel"],
+ {multiple:false}
+);
+console.log(contacts);`,
+run:async()=>{
+ if(!navigator.contacts?.select)throw Error("Contact Picker उपलब्ध नहीं है");
+ const c=await navigator.contacts.select(["name","tel"],{multiple:false});
+ showResult(JSON.stringify(c,null,2));
+}
+},
+{
+name:"Clipboard",
+type:"Web API",
+desc:"Text को clipboard में copy करें।",
+code:`await navigator.clipboard.writeText(
+ "Hello from Hynat"
+);
+console.log("Copied!");`,
+run:async()=>{
+ if(!navigator.clipboard)throw Error("Clipboard API उपलब्ध नहीं है");
+ await navigator.clipboard.writeText("Hello from Hynat");
+ showResult("Copied to clipboard!");
+}
+},
+{
+name:"Open URL",
+type:"Web API",
+desc:"दूसरी वेबसाइट खोलें।",
+code:`window.open(
+ "https://google.com",
+ "_blank"
+);`,
+run:()=>{
+ const url=prompt("Website URL:");
+ if(url)window.open(url,"_blank");
+}
+},
+{
+name:"Location",
+type:"Web API",
+desc:"डिवाइस की वर्तमान location प्राप्त करें।",
+code:`navigator.geolocation.getCurrentPosition(
+ position => {
+  console.log(position.coords.latitude);
+  console.log(position.coords.longitude);
+ }
+);`,
+run:()=>new Promise((resolve,reject)=>{
+ if(!navigator.geolocation)throw Error("Location API उपलब्ध नहीं है");
+ navigator.geolocation.getCurrentPosition(p=>{
+  showResult("Latitude: "+p.coords.latitude+"\nLongitude: "+p.coords.longitude);
+  resolve();
+ },reject);
+})
+},
+{
+name:"Biometric",
+type:"Native Required",
+desc:"Fingerprint या biometric authentication करें।",
+code:`// Android BiometricPrompt implementation आवश्यक है`,
+run:()=>unavailable("Biometric")
+},
+{
+name:"Calendar",
+type:"Native Required",
+desc:"Android calendar में event बनाएँ।",
+code:`// Android Calendar Intent implementation आवश्यक है`,
+run:()=>unavailable("Calendar")
+},
+{
+name:"Dialog",
+type:"Web API",
+desc:"Confirmation dialog दिखाएँ।",
+code:`const answer = confirm("Do you want to continue?");
+console.log(answer);`,
+run:()=>showResult("User selected: "+confirm("Continue?"))
+},
+{
+name:"File Picker",
+type:"Web API",
+desc:"किसी भी प्रकार की file चुनें।",
+code:`const input = document.createElement("input");
+input.type = "file";
+
+input.onchange = () => {
+ console.log(input.files[0].name);
+};
+
+input.click();`,
+run:()=>pickFile("*/*",false)
+},
+{
+name:"Keep Awake",
+type:"Web API",
+desc:"स्क्रीन को sleep होने से रोकें।",
+code:`const lock = await navigator.wakeLock.request(
+ "screen"
+);
+console.log("Screen awake");`,
+run:async()=>{
+ if(!navigator.wakeLock)throw Error("Wake Lock उपलब्ध नहीं है");
+ await navigator.wakeLock.request("screen");
+ showResult("Screen Wake Lock active");
+}
+}
+];
+
+const nativeNav=document.getElementById("nativeNav");
+const webNav=document.getElementById("webNav");
+const androidNav=document.getElementById("androidNav");
+const content=document.getElementById("content");
+const search=document.getElementById("search");
+const crumb=document.getElementById("crumb");
+
+function category(f){
+ if(f.type==="Native")return nativeNav;
+ if(f.type==="Native Required")return androidNav;
+ return webNav;
+}
+
+function makeNav(){
+ features.forEach((f,i)=>{
+  const a=document.createElement("a");
+  a.href="#"+i;
+  a.className="nav-link";
+  a.dataset.id=i;
+  a.textContent="◇ "+f.name;
+  a.onclick=e=>{
+   e.preventDefault();
+   showFeature(i);
+   if(innerWidth<=750){
+    document.getElementById("sidebar").classList.remove("open");
+   }
+  };
+  category(f).appendChild(a);
+ });
+}
+
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+function copyText(text){
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(text)
+   .then(()=>toast("Code copied!"))
+   .catch(()=>fallback(text));
+ }else{
+  fallback(text);
+ }
+}
+
+function fallback(text){
+ const t=document.createElement("textarea");
+ t.value=text;
+ t.style.position="fixed";
+ t.style.opacity="0";
+ document.body.appendChild(t);
+ t.select();
+ try{
+  document.execCommand("copy");
+  toast("Code copied!");
+ }catch(e){
+  toast("Copy failed");
+ }
+ t.remove();
+}
+
+function native(name,...args){
+ if(!window.HynatNative||
+ typeof window.HynatNative[name]!=="function"){
+  throw Error("HynatNative."+name+" Java method उपलब्ध नहीं है");
+ }
+ return window.HynatNative[name](...args);
+}
+
+function unavailable(name){
+ throw Error(name+" के लिए Android Java implementation आवश्यक है।");
+}
+
+function showResult(message){
+ const box=document.getElementById("result");
+ if(box)box.textContent=String(message);
+}
+
+function showElement(element){
+ const box=document.getElementById("result");
+ if(box)box.replaceChildren(element);
+}
+
+function pickFile(type,preview){
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept=type;
+ input.onchange=()=>{
+  const file=input.files?.[0];
+  if(!file)return;
+
+  showResult("Selected: "+file.name+"\nSize: "+file.size+" bytes");
+
+  if(preview){
+   const url=URL.createObjectURL(file);
+   let element;
+
+   if(file.type.startsWith("image/")){
+    element=document.createElement("img");
+    element.style.maxWidth="100%";
+   }else if(file.type.startsWith("video/")){
+    element=document.createElement("video");
+    element.controls=true;
+    element.style.width="100%";
+   }else if(file.type.startsWith("audio/")){
+    element=document.createElement("audio");
+    element.controls=true;
+   }
+
+   if(element){
+    element.src=url;
+    showElement(element);
+   }
+  }
+ };
+ input.click();
+}
+
+async function qrScan(){
+ if(!window.BarcodeDetector)throw Error("इस WebView में BarcodeDetector उपलब्ध नहीं है");
+ if(!navigator.mediaDevices?.getUserMedia)throw Error("Camera API उपलब्ध नहीं है");
+
+ const detector=new BarcodeDetector({formats:["qr_code"]});
+ const stream=await navigator.mediaDevices.getUserMedia({
+  video:{facingMode:"environment"}
+ });
+
+ const video=document.createElement("video");
+ video.srcObject=stream;
+ video.autoplay=true;
+ video.playsInline=true;
+ video.style.width="100%";
+ showElement(video);
+
+ await video.play();
+
+ let stopped=false;
+
+ const scan=async()=>{
+  if(stopped)return;
+  try{
+   const codes=await detector.detect(video);
+   if(codes.length){
+    stopped=true;
+    stream.getTracks().forEach(t=>t.stop());
+    showResult("QR Result:\n"+codes[0].rawValue);
+   }else{
+    requestAnimationFrame(scan);
+   }
+  }catch(e){
+   stopped=true;
+   stream.getTracks().forEach(t=>t.stop());
+   showResult("QR Error: "+e.message);
+  }
+ };
+ scan();
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[ch]);
+}
+
+function showFeature(i){
+ const f=features[i];
+ crumb.textContent=f.name;
+
+ document.querySelectorAll(".nav-link").forEach(a=>{
+  a.classList.toggle("active",a.dataset.id===String(i));
+ });
+
+ content.innerHTML=`
+ <div class="feature-header">
+  <span class="eyebrow">HYNAT API / FEATURE</span>
+  <h1>${escapeHTML(f.name)}</h1>
+  <p>${escapeHTML(f.desc)}</p>
+  <div class="feature-meta">
+   <span class="pill">${escapeHTML(f.type)}</span>
+   <span class="pill">JavaScript API</span>
+  </div>
+ </div>
+
+ <div class="section-heading">
+  <h2>Overview</h2>
+  <p>इस फीचर का उपयोग अपने Hynat application में करें।</p>
+ </div>
+
+ <div class="doc-card">
+  <h3>Example</h3>
+  <p>Use the following JavaScript code to test this feature.</p>
+
+  <pre><code>${escapeHTML(f.code)}</code></pre>
+
+  <div class="code-actions">
+   <button class="copy" id="copyBtn">Copy Code</button>
+   <button class="execute" id="executeBtn">▶ Execute</button>
+  </div>
+
+  <div class="result" id="result">Execution output will appear here.</div>
+ </div>
+
+ <div class="section-heading">
+  <h2>Implementation Notes</h2>
+ </div>
+
+ <div class="info-card">
+  <strong>${f.type==="Native Required"?"Native implementation required":"Compatibility"}</strong>
+  <p>${f.type==="Native Required"
+   ?"इस फीचर को चलाने के लिए MainActivity.java में अतिरिक्त native implementation आवश्यक है।"
+   :f.type==="Native"
+   ?"यह फीचर HynatNative JavaScript bridge का उपयोग करता है। संबंधित Java method मौजूद होना चाहिए।"
+   :"यह फीचर Web API का उपयोग करता है। इसकी उपलब्धता Android WebView, permissions और HTTPS पर निर्भर है।"}
+  </p>
+ </div>
+ `;
+
+ document.getElementById("copyBtn").onclick=()=>copyText(f.code);
+
+ document.getElementById("executeBtn").onclick=async()=>{
+  try{
+   showResult("Executing "+f.name+"...");
+   await f.run();
+  }catch(e){
+   showResult("Error: "+e.message);
+  }
+ };
+}
+
+search.addEventListener("input",()=>{
+ const q=search.value.toLowerCase();
+ document.querySelectorAll(".nav-link[data-id]").forEach(a=>{
+  const f=features[Number(a.dataset.id)];
+  a.style.display=f.name.toLowerCase().includes(q)?"flex":"none";
+ });
+});
+
+document.getElementById("menuBtn").onclick=()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+};
+
+makeNav();
+ 
  
 </script>
 </script>
