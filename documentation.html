@@ -4,57 +4,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hynat Native API Documentation</title>
+<title>Hynat Native API</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101114;color:#eee;
- font-family:Arial,sans-serif;padding:18px
+ margin:0;
+ padding:18px;
+ background:#101114;
+ color:#eee;
+ font-family:Arial,sans-serif
 }
 header{margin-bottom:22px}
 h1{font-size:26px;margin-bottom:6px}
 .sub{color:#999;font-size:14px}
 #status{
- padding:13px;background:#1b1d22;
- border:1px solid #333;border-radius:10px;
- margin:15px 0;color:#bbb
+ padding:13px;
+ background:#1b1d22;
+ border:1px solid #333;
+ border-radius:10px;
+ margin:15px 0;
+ color:#bbb
 }
 .grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
  gap:14px
 }
 .card{
- background:#1a1c21;border:1px solid #303238;
- border-radius:13px;padding:15px
+ background:#1a1c21;
+ border:1px solid #303238;
+ border-radius:13px;
+ padding:15px
 }
 .card h3{margin:0 0 9px;font-size:17px}
 .card p{font-size:13px;color:#aaa;min-height:32px}
 .tag{
- display:inline-block;font-size:11px;
- padding:5px 8px;border-radius:5px;
- background:#30333b;color:#ccc;margin-bottom:10px
+ display:inline-block;
+ font-size:11px;
+ padding:5px 8px;
+ border-radius:5px;
+ background:#30333b;
+ color:#ccc;
+ margin-bottom:10px
 }
 pre{
- white-space:pre-wrap;word-break:break-word;
- background:#101114;padding:11px;border-radius:8px;
- font-size:12px;color:#b7d8ff;max-height:150px;
+ white-space:pre-wrap;
+ word-break:break-word;
+ background:#101114;
+ padding:11px;
+ border-radius:8px;
+ font-size:12px;
+ color:#b7d8ff;
+ max-height:150px;
  overflow:auto
 }
 .actions{display:flex;gap:8px;margin-top:12px}
 button{
- border:0;padding:10px 13px;border-radius:7px;
- font-weight:bold;cursor:pointer
+ border:0;
+ padding:10px 13px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer
 }
 .execute{background:#6c63ff;color:white;flex:1}
 .copy{background:#30333b;color:white}
 button:active{transform:scale(.97)}
 #output{
- position:sticky;bottom:10px;background:#24262d;
- border:1px solid #444;border-radius:10px;
- padding:13px;margin-top:20px;
- white-space:pre-wrap;word-break:break-word;
- font-size:13px;max-height:180px;overflow:auto
+ position:sticky;
+ bottom:10px;
+ background:#24262d;
+ border:1px solid #444;
+ border-radius:10px;
+ padding:13px;
+ margin-top:20px;
+ white-space:pre-wrap;
+ word-break:break-word;
+ font-size:13px;
+ max-height:180px;
+ overflow:auto
 }
 </style>
 </head>
@@ -73,26 +101,25 @@ button:active{transform:scale(.97)}
 <div id="output">Execution output will appear here.</div>
 
 <script>
-const output = document.getElementById("output");
+const output=document.getElementById("output");
 
 function log(message){
- output.textContent = String(message);
+ output.textContent=String(message);
 }
 
 function native(name,...args){
  if(window.HynatNative &&
- typeof window.HynatNative[name] === "function"){
+ typeof window.HynatNative[name]==="function"){
   return window.HynatNative[name](...args);
  }
- throw new Error("Native method not available: " + name);
+ throw new Error("Native method unavailable: "+name);
 }
 
 function unavailable(name){
- log(name + " requires additional native Java implementation.");
- alert(name + " requires additional native Java implementation.");
+ log(name+" requires additional native Java implementation.");
 }
 
-const features = [
+const features=[
 
 {
 name:"Toast",
@@ -140,7 +167,7 @@ desc:"Close the Android application.",
 tag:"Native",
 code:'HynatNative.exit();',
 run:()=>{
- if(confirm("Close application?")) native("exit");
+ if(confirm("Close application?"))native("exit");
 }
 },
 
@@ -158,7 +185,7 @@ desc:"Read battery information.",
 tag:"Web API",
 code:'navigator.getBattery().then(b=>console.log(b.level));',
 run:async()=>{
- if(!navigator.getBattery) throw new Error("Battery API unavailable");
+ if(!navigator.getBattery)throw new Error("Battery API unavailable");
  const b=await navigator.getBattery();
  log("Battery: "+Math.round(b.level*100)+"%\nCharging: "+b.charging);
 }
@@ -197,7 +224,7 @@ desc:"Lock screen orientation.",
 tag:"Web API",
 code:'screen.orientation.lock("portrait");',
 run:async()=>{
- if(!screen.orientation?.lock) throw new Error("Orientation API unavailable");
+ if(!screen.orientation?.lock)throw new Error("Orientation API unavailable");
  await screen.orientation.lock("portrait");
  log("Orientation locked");
 }
@@ -230,7 +257,7 @@ run:()=>{
  input.accept="image/*";
  input.onchange=()=>{
   const file=input.files[0];
-  if(file) log("Selected: "+file.name);
+  if(file)log("Selected: "+file.name);
  };
  input.click();
 }
@@ -246,7 +273,7 @@ run:()=>{
  input.type="file";
  input.accept="video/*";
  input.onchange=()=>{
-  if(input.files[0]) log("Selected: "+input.files[0].name);
+  if(input.files[0])log("Selected: "+input.files[0].name);
  };
  input.click();
 }
@@ -262,7 +289,7 @@ run:()=>{
  input.type="file";
  input.accept="audio/*";
  input.onchange=()=>{
-  if(input.files[0]) log("Selected: "+input.files[0].name);
+  if(input.files[0])log("Selected: "+input.files[0].name);
  };
  input.click();
 }
@@ -275,7 +302,7 @@ tag:"Web API",
 code:'new SpeechRecognition().start();',
 run:()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR) throw new Error("Speech Recognition unavailable");
+ if(!SR)throw new Error("Speech Recognition unavailable");
  const recognition=new SR();
  recognition.lang="en-IN";
  recognition.onresult=e=>log(e.results[0][0].transcript);
@@ -304,9 +331,11 @@ tag:"Web API",
 code:'new BarcodeDetector({formats:["qr_code"]});',
 run:async()=>{
  if(!("BarcodeDetector" in window))
-  throw new Error("BarcodeDetector unavailable in this WebView");
+  throw new Error("BarcodeDetector unavailable");
  const detector=new BarcodeDetector({formats:["qr_code"]});
- const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+ const stream=await navigator.mediaDevices.getUserMedia({
+  video:{facingMode:"environment"}
+ });
  const video=document.createElement("video");
  video.srcObject=stream;
  video.autoplay=true;
@@ -324,6 +353,7 @@ run:async()=>{
  video.onloadeddata=scan;
 }
 },
+
 
 {
 name:"Download",
@@ -376,7 +406,7 @@ tag:"Web API",
 code:'location.href="tel:1234567890";',
 run:()=>{
  const number=prompt("Enter phone number:");
- if(number) location.href="tel:"+number;
+ if(number)location.href="tel:"+number;
 }
 },
 
@@ -398,7 +428,9 @@ code:'navigator.contacts.select(["name","tel"]);',
 run:async()=>{
  if(!navigator.contacts?.select)
   throw new Error("Contact Picker unavailable");
- const contacts=await navigator.contacts.select(["name","tel"],{multiple:false});
+ const contacts=await navigator.contacts.select(
+  ["name","tel"],{multiple:false}
+ );
  log(JSON.stringify(contacts,null,2));
 }
 },
@@ -421,7 +453,7 @@ tag:"Web API",
 code:'window.open("https://google.com","_blank");',
 run:()=>{
  const url=prompt("Enter website URL:");
- if(url) window.open(url,"_blank");
+ if(url)window.open(url,"_blank");
 }
 },
 
@@ -431,7 +463,8 @@ desc:"Get current device location.",
 tag:"Web API",
 code:'navigator.geolocation.getCurrentPosition(console.log);',
 run:()=>new Promise((resolve,reject)=>{
- if(!navigator.geolocation) return reject(new Error("Location unavailable"));
+ if(!navigator.geolocation)
+  return reject(new Error("Location unavailable"));
  navigator.geolocation.getCurrentPosition(
   p=>{
    log("Latitude: "+p.coords.latitude+
@@ -476,7 +509,7 @@ run:()=>{
  const input=document.createElement("input");
  input.type="file";
  input.onchange=()=>{
-  if(input.files[0]) log("Selected: "+input.files[0].name);
+  if(input.files[0])log("Selected: "+input.files[0].name);
  };
  input.click();
 }
@@ -488,11 +521,11 @@ desc:"Prevent screen from sleeping.",
 tag:"Web API",
 code:'navigator.wakeLock.request("screen");',
 run:async()=>{
- if(!navigator.wakeLock) throw new Error("Wake Lock unavailable");
+ if(!navigator.wakeLock)
+  throw new Error("Wake Lock unavailable");
  await navigator.wakeLock.request("screen");
  log("Screen Wake Lock requested");
 }
-
 }
 
 ];
@@ -535,11 +568,12 @@ features.forEach((feature,index)=>{
  const copy=document.createElement("button");
  copy.className="copy";
  copy.textContent="Copy Code";
+
  copy.onclick=async()=>{
   try{
    await navigator.clipboard.writeText(feature.code);
    log(feature.name+" code copied");
-  }catch(e){
+  }catch(error){
    log("Clipboard permission unavailable");
   }
  };
@@ -552,81 +586,11 @@ features.forEach((feature,index)=>{
 document.getElementById("status").textContent=
  window.HynatNative
  ? "Hynat Native Bridge detected"
- : "Hynat Native Bridge not detected. Open this page inside your Hynat Android app.";
+ : "Hynat Native Bridge not detected. Open inside Hynat Android app.";
 
-r.clipboard.writeText(text)
-.then(()=>status("Copied!"))
-.catch(()=>fallback(text));
-}else{
-fallback(text);
-}
-}
-
-function fallback(text){
-const t=document.createElement("textarea");
-t.value=text;
-document.body.appendChild(t);
-t.select();
-try{
-document.execCommand("copy");
-status("Copied!");
-}catch(e){
-status("Copy failed");
-}
-t.remove();
-}
-
-function status(message){
-document.getElementById("status").textContent=message;
-}
-
-function filter(){
-const q=document.getElementById("search").value.toLowerCase();
-render(apis.filter(a=>
-a.name.toLowerCase().includes(q) ||
-a.desc.toLowerCase().includes(q)
-));
-}
-
-render(apis);
 </script>
+
 </body>
 </html>
-r.clipboard.writeText(text)
-.then(()=>status("Copied!"))
-.catch(()=>fallback(text));
-}else{
-fallback(text);
-}
-}
 
-function fallback(text){
-const t=document.createElement("textarea");
-t.value=text;
-document.body.appendChild(t);
-t.select();
-try{
-document.execCommand("copy");
-status("Copied!");
-}catch(e){
-status("Copy failed");
-}
-t.remove();
-}
-
-function status(message){
-document.getElementById("status").textContent=message;
-}
-
-function filter(){
-const q=document.getElementById("search").value.toLowerCase();
-render(apis.filter(a=>
-a.name.toLowerCase().includes(q) ||
-a.desc.toLowerCase().includes(q)
-));
-}
-
-render(apis);
-</script>
-</body>
 </html>
