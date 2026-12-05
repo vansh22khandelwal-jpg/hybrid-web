@@ -1,15 +1,431 @@
-<br><br><br><br><br><br><h1>Vansh</h1><button onclick="f()">click here"</button>
-<script>
-  // Android Toast
-  function f(){
-    window.location.href="https://vansh22khandelwal-jpg.github.io/hybrid-web/documentation.html";
-    document.documentElement.requestFullscreen();
-  //  HynatNative.exit();
-    HynatNative.notify("Hynat","Test Notification");
-    HynatNative.share("Hello World");
-    HynatNative.alert("Welcome to my app");
-HynatNative.toast("Hello from website");
 
-// Vibrate
-HynatNative.vibrate(300);}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hynat Native</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+color:#172033;
+}
+
+header{
+background:#fff;
+padding:20px;
+border-bottom:1px solid #e8ebf1;
+position:sticky;
+top:0;
+z-index:5;
+}
+
+.top{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo{
+width:43px;
+height:43px;
+background:#e9efff;
+color:#4269e8;
+border-radius:14px;
+display:grid;
+place-items:center;
+font-size:23px;
+font-weight:bold;
+}
+
+header h2{
+font-size:19px;
+margin:0;
+}
+
+header p{
+font-size:12px;
+color:#8992a3;
+margin:5px 0 0;
+}
+
+main{
+max-width:650px;
+margin:auto;
+padding:18px;
+}
+
+.welcome{
+background:linear-gradient(120deg,#4269e8,#7395ff);
+padding:22px;
+border-radius:20px;
+color:white;
+margin-bottom:20px;
+}
+
+.welcome h2{
+font-size:22px;
+margin:0 0 8px;
+}
+
+.welcome p{
+font-size:13px;
+opacity:.85;
+margin:0;
+line-height:1.6;
+}
+
+.section-title{
+font-size:15px;
+font-weight:bold;
+margin:22px 0 12px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.card{
+background:#fff;
+border:1px solid #e9edf3;
+border-radius:16px;
+padding:16px;
+min-width:0;
+}
+
+.icon{
+width:43px;
+height:43px;
+border-radius:13px;
+display:grid;
+place-items:center;
+font-size:21px;
+margin-bottom:13px;
+}
+
+.blue{background:#edf2ff}
+.green{background:#e9f9f0}
+.orange{background:#fff3e7}
+.purple{background:#f3edff}
+
+.card h3{
+font-size:14px;
+margin:0 0 6px;
+}
+
+.card p{
+font-size:11px;
+color:#929aaa;
+margin:0;
+line-height:1.5;
+}
+
+button{
+border:0;
+cursor:pointer;
+font-weight:bold;
+}
+
+.action{
+width:100%;
+padding:11px;
+margin-top:14px;
+border-radius:9px;
+background:#edf2ff;
+color:#4269e8;
+font-size:12px;
+}
+
+.action:active{transform:scale(.97)}
+
+.device{
+background:#fff;
+border:1px solid #e9edf3;
+border-radius:16px;
+padding:17px;
+}
+
+.device-row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #f0f1f4;
+font-size:13px;
+}
+
+.device-row:last-child{border:0}
+.device-row span:first-child{color:#929aaa}
+.device-row span:last-child{
+font-weight:bold;
+text-align:right;
+overflow-wrap:anywhere;
+}
+
+.apps{
+background:#fff;
+border:1px solid #e9edf3;
+border-radius:16px;
+padding:16px;
+}
+
+.app-item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid #f0f1f4;
+}
+
+.app-item:last-child{border:0}
+
+.app-icon{
+width:39px;
+height:39px;
+border-radius:12px;
+background:#edf2ff;
+display:grid;
+place-items:center;
+font-size:18px;
+}
+
+.app-info{flex:1;min-width:0}
+.app-info strong{
+display:block;
+font-size:13px;
+}
+.app-info small{
+display:block;
+color:#929aaa;
+font-size:10px;
+margin-top:4px;
+overflow-wrap:anywhere;
+}
+
+.open-btn{
+background:#edf2ff;
+color:#4269e8;
+padding:9px 12px;
+border-radius:8px;
+font-size:11px;
+}
+
+.empty{
+text-align:center;
+padding:25px 10px;
+color:#929aaa;
+font-size:13px;
+}
+
+footer{
+text-align:center;
+font-size:11px;
+color:#a0a7b4;
+padding:25px;
+}
+
+@media(max-width:360px){
+main{padding:12px}
+.grid{gap:8px}
+.card{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<div class="logo">H</div>
+<div>
+<h2>Hynat Native</h2>
+<p>Android Native Features</p>
+</div>
+</div>
+</header>
+
+<main>
+
+<div class="welcome">
+<h2>Native Dashboard</h2>
+<p>अपने Android डिवाइस के नेटिव फीचर्स को एक ही जगह से इस्तेमाल करें।</p>
+</div>
+
+<div class="section-title">Quick Actions</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon blue">🔔</div>
+<h3>Native Alert</h3>
+<p>Android का असली Alert Dialog खोलें।</p>
+<button class="action" onclick="nativeAlert()">Show Alert</button>
+</div>
+
+<div class="card">
+<div class="icon green">📳</div>
+<h3>App List</h3>
+<p>डिवाइस के लॉन्च किए जा सकने वाले ऐप्स देखें।</p>
+<button class="action" onclick="loadApps()">View Apps</button>
+</div>
+
+<div class="card">
+<div class="icon orange">📱</div>
+<h3>Device Info</h3>
+<p>Android और डिवाइस की जानकारी देखें।</p>
+<button class="action" onclick="loadDevice()">View Details</button>
+</div>
+
+<div class="card">
+<div class="icon purple">💬</div>
+<h3>Native Toast</h3>
+<p>Android का छोटा मैसेज दिखाएँ।</p>
+<button class="action" onclick="nativeToast()">Show Toast</button>
+</div>
+
+</div>
+
+<div class="section-title">Device Information</div>
+
+<div class="device" id="deviceInfo">
+<div class="empty">जानकारी लोड करने के लिए View Details दबाएँ।</div>
+</div>
+
+<div class="section-title">Installed Applications</div>
+
+<div class="apps">
+<div id="appList" class="empty">
+ऐप्स देखने के लिए View Apps दबाएँ।
+</div>
+</div>
+
+</main>
+
+<footer>
+Hynat Native Interface · Android WebView
+</footer>
+
+<script>
+
+function bridge(){
+if(!window.HynatNative){
+alert("Hynat Native Bridge उपलब्ध नहीं है।");
+return false;
+}
+return true;
+}
+
+function nativeAlert(){
+if(!bridge())return;
+HynatNative.alert("Hello! यह Android का Native Alert है।");
+}
+
+function nativeToast(){
+if(!bridge())return;
+HynatNative.toast("Hello from Hynat Native!");
+}
+
+function loadDevice(){
+
+if(!bridge())return;
+
+try{
+
+const device=JSON.parse(HynatNative.getDeviceInfo());
+
+const fields={
+"Manufacturer":device.manufacturer,
+"Brand":device.brand,
+"Model":device.model,
+"Device":device.device,
+"Android Version":device.android,
+"SDK Version":device.sdk
+};
+
+document.getElementById("deviceInfo").innerHTML=
+Object.entries(fields).map(([key,value])=>`
+<div class="device-row">
+<span>${escapeHTML(key)}</span>
+<span>${escapeHTML(value ?? "Unknown")}</span>
+</div>
+`).join("");
+
+}catch(e){
+document.getElementById("deviceInfo").innerHTML=
+'<div class="empty">डिवाइस जानकारी प्राप्त नहीं हुई।</div>';
+}
+
+}
+
+function loadApps(){
+
+if(!bridge())return;
+
+const container=document.getElementById("appList");
+container.innerHTML='<div class="empty">ऐप्स लोड हो रहे हैं...</div>';
+
+try{
+
+const apps=JSON.parse(HynatNative.getApps());
+
+if(!apps.length){
+container.innerHTML='<div class="empty">कोई ऐप नहीं मिला।</div>';
+return;
+}
+
+container.innerHTML=apps.map((app,index)=>`
+<div class="app-item">
+<div class="app-icon">📦</div>
+
+<div class="app-info">
+<strong>${escapeHTML(app.name)}</strong>
+<small>${escapeHTML(app.packageName)}</small>
+</div>
+
+<button class="open-btn"
+onclick="openApp('${escapeHTML(app.packageName)}')">
+Open
+</button>
+</div>
+`).join("");
+
+}catch(e){
+container.innerHTML=
+'<div class="empty">ऐप लिस्ट लोड नहीं हो सकी।</div>';
+}
+
+}
+
+function openApp(packageName){
+
+if(!bridge())return;
+
+HynatNative.openApp(packageName);
+
+}
+
+function escapeHTML(value){
+
+return String(value).replace(/[&<>"']/g,function(char){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char];
+});
+
+}
+
 </script>
+
+</body>
+</html>
