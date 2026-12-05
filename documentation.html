@@ -3,335 +3,845 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hynat Native API</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- padding:18px;
- background:#101114;
- color:#eee;
- font-family:Arial,sans-serif
-}
-header{margin-bottom:22px}
-h1{font-size:26px;margin-bottom:6px}
-.sub{color:#999;font-size:14px}
-#status{
- padding:13px;
- background:#1b1d22;
- border:1px solid #333;
- border-radius:10px;
- margin:15px 0;
- color:#bbb
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:14px
-}
-.card{
- background:#1a1c21;
- border:1px solid #303238;
- border-radius:13px;
- padding:15px
-}
-.card h3{margin:0 0 9px;font-size:17px}
-.card p{font-size:13px;color:#aaa;min-height:32px}
-.tag{
- display:inline-block;
- font-size:11px;
- padding:5px 8px;
- border-radius:5px;
- background:#30333b;
- color:#ccc;
- margin-bottom:10px
-}
-pre{
- white-space:pre-wrap;
- word-break:break-word;
- background:#101114;
- padding:11px;
- border-radius:8px;
- font-size:12px;
- color:#b7d8ff;
- max-height:150px;
- overflow:auto
-}
-.actions{display:flex;gap:8px;margin-top:12px}
-button{
- border:0;
- padding:10px 13px;
- border-radius:7px;
- font-weight:bold;
- cursor:pointer
-}
-.execute{background:#6c63ff;color:white;flex:1}
-.copy{background:#30333b;color:white}
-button:active{transform:scale(.97)}
-#output{
- position:sticky;
- bottom:10px;
- background:#24262d;
- border:1px solid #444;
- border-radius:10px;
- padding:13px;
- margin-top:20px;
- white-space:pre-wrap;
- word-break:break-word;
- font-size:13px;
- max-height:180px;
- overflow:auto
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hynat Documentation</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+ <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-<header>
-<h1>Hynat Native API</h1>
-<div class="sub">JavaScript to Android Feature Documentation</div>
-</header>
+body{
+  background:#0c0e13;
+  color:#e8eaf0;
+  font-family:Arial,sans-serif;
+}
 
-<div id="status">Checking Hynat Native Bridge...</div>
+.app{
+  display:flex;
+  min-height:100vh;
+}
 
-<div class="grid" id="features"></div>
+/* Sidebar */
 
-<div id="output">Execution output will appear here.</div>
+.sidebar{
+  width:270px;
+  background:#11141b;
+  border-right:1px solid #252936;
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:23px 20px;
+  border-bottom:1px solid #252936;
+}
+
+.logo{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:#7065ff;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:bold;
+  color:white;
+}
+
+.brand h2{
+  font-size:19px;
+}
+
+.brand span{
+  font-size:11px;
+  color:#858b9b;
+}
+
+.search{
+  padding:17px 14px 10px;
+}
+
+.search input{
+  width:100%;
+  padding:12px;
+  background:#1a1e29;
+  border:1px solid #303544;
+  border-radius:8px;
+  outline:none;
+  color:white;
+}
+
+.search input:focus{
+  border-color:#7065ff;
+}
+
+.nav-title{
+  color:#737b8d;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.2px;
+  padding:20px 19px 9px;
+}
+
+#featureNav{
+  overflow-y:auto;
+  flex:1;
+  padding-bottom:15px;
+}
+
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 19px;
+  color:#a9afbd;
+  text-decoration:none;
+  font-size:13px;
+  border-left:3px solid transparent;
+  transition:.2s;
+}
+
+.nav-link:hover{
+  background:#1b1e29;
+  color:white;
+}
+
+.nav-link.active{
+  background:#201f39;
+  color:#a49aff;
+  border-left-color:#8175ff;
+}
+
+.sidebar-footer{
+  border-top:1px solid #252936;
+  padding:17px;
+  color:#858b9b;
+  font-size:11px;
+}
+
+.status-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#35c98b;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+/* Main */
+
+.main{
+  margin-left:270px;
+  width:calc(100% - 270px);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar{
+  height:65px;
+  border-bottom:1px solid #252936;
+  display:flex;
+  align-items:center;
+  padding:0 35px;
+  gap:15px;
+  position:sticky;
+  top:0;
+  background:#0c0e13;
+  z-index:50;
+}
+
+#menuBtn{
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:22px;
+}
+
+.breadcrumb{
+  font-size:13px;
+  color:#858b9b;
+}
+
+.breadcrumb span{
+  color:#eee;
+}
+
+.version{
+  margin-left:auto;
+  padding:5px 10px;
+  background:#1c2030;
+  color:#a99fff;
+  border-radius:5px;
+  font-size:11px;
+}
+
+.content{
+  width:100%;
+  max-width:1050px;
+  margin:auto;
+  padding:48px 45px;
+  flex:1;
+}
+
+.welcome{
+  padding:35px;
+  background:linear-gradient(120deg,#191b32,#171923);
+  border:1px solid #2e3150;
+  border-radius:15px;
+  margin-bottom:45px;
+}
+
+.eyebrow{
+  font-size:11px;
+  color:#9b91ff;
+  letter-spacing:2px;
+}
+
+.welcome h1{
+  font-size:34px;
+  margin:16px 0;
+}
+
+.welcome p{
+  color:#a5aabd;
+  line-height:1.8;
+  max-width:650px;
+  font-size:14px;
+}
+
+.stats{
+  display:flex;
+  gap:35px;
+  margin-top:30px;
+}
+
+.stat strong{
+  display:block;
+  font-size:22px;
+  color:#a99fff;
+}
+
+.stat span{
+  font-size:11px;
+  color:#9298a9;
+}
+
+.section-heading{
+  margin:35px 0 18px;
+}
+
+.section-heading h2{
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.section-heading p{
+  color:#9298a9;
+  font-size:13px;
+}
+
+.doc-card,.info-card{
+  background:#141720;
+  border:1px solid #292e3c;
+  padding:23px;
+  border-radius:11px;
+  margin-bottom:18px;
+}
+
+.doc-card h3{
+  margin-bottom:10px;
+}
+
+.doc-card p,.info-card p{
+  color:#a0a6b5;
+  font-size:13px;
+  line-height:1.7;
+}
+
+pre{
+  background:#0b0d12;
+  border:1px solid #282d39;
+  padding:18px;
+  border-radius:8px;
+  margin:17px 0;
+  overflow:auto;
+  color:#b7c9ff;
+  font-size:13px;
+  line-height:1.7;
+}
+
+button.copy,.execute{
+  padding:10px 15px;
+  border-radius:7px;
+  border:1px solid #383d4c;
+  background:#24283a;
+  color:#ddd;
+  cursor:pointer;
+}
+
+button.copy:hover,.execute:hover{
+  background:#34304f;
+}
+
+.info-card strong{
+  display:block;
+  color:#e5c77d;
+  margin-bottom:9px;
+}
+
+.feature-header{
+  margin-bottom:30px;
+}
+
+.feature-header h1{
+  font-size:30px;
+  margin:12px 0;
+}
+
+.feature-header p{
+  color:#9ca3b4;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.feature-meta{
+  display:flex;
+  gap:9px;
+  margin-top:15px;
+}
+
+.pill{
+  background:#252a3b;
+  color:#aaa5ff;
+  padding:6px 10px;
+  border-radius:5px;
+  font-size:11px;
+}
+
+.example-title{
+  font-size:18px;
+  margin:30px 0 13px;
+}
+
+.code-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.execute{
+  background:#7065ff;
+  border-color:#7065ff;
+  color:white;
+}
+
+.execute:hover{
+  background:#5c51e9;
+}
+
+.result{
+  margin-top:18px;
+  padding:14px;
+  background:#0b0d12;
+  border:1px solid #292e3c;
+  border-radius:8px;
+  color:#aab3c8;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+footer{
+  padding:22px;
+  border-top:1px solid #252936;
+  color:#747b8d;
+  font-size:11px;
+  text-align:center;
+}
+
+#toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#292d3b;
+  color:white;
+  padding:12px 18px;
+  border-radius:8px;
+  font-size:13px;
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
+  z-index:200;
+}
+
+#toast.show{
+  opacity:1;
+}
+
+/* Mobile */
+
+@media(max-width:750px){
+
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+  #menuBtn{
+    display:block;
+  }
+
+  .topbar{
+    padding:0 17px;
+  }
+
+  .content{
+    padding:25px 17px;
+  }
+
+  .welcome{
+    padding:24px 19px;
+  }
+
+  .welcome h1{
+    font-size:27px;
+  }
+
+  .stats{
+    gap:20px;
+  }
+
+  .stat strong{
+    font-size:18px;
+  }
+}
+ 
+ </style>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">H</div>
+      <div>
+        <h2>Hynat</h2>
+        <span>Developer Docs</span>
+      </div>
+    </div>
+
+    <div class="search">
+      <input type="text" id="search" placeholder="Search features...">
+    </div>
+
+    <div class="nav-title">DOCUMENTATION</div>
+
+    <nav id="featureNav">
+      <a class="nav-link active" href="#overview" data-id="overview">
+        <span>⌂</span> Overview
+      </a>
+      <div class="nav-title">NATIVE FEATURES</div>
+      <div id="nativeNav"></div>
+      <div class="nav-title">WEB FEATURES</div>
+      <div id="webNav"></div>
+      <div class="nav-title">ANDROID FEATURES</div>
+      <div id="androidNav"></div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Hynat API Documentation
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button id="menuBtn">☰</button>
+      <div class="breadcrumb">Documentation / <span id="crumb">Overview</span></div>
+      <span class="version">v1.0</span>
+    </header>
+
+    <section class="content" id="content">
+
+      <div class="welcome">
+        <span class="eyebrow">DEVELOPER PLATFORM</span>
+        <h1>Hynat Documentation</h1>
+        <p>
+          Explore native Android features through a simple JavaScript
+          interface. Build powerful hybrid applications using Hynat.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>34</strong>
+            <span>Features</span>
+          </div>
+          <div class="stat">
+            <strong>Java</strong>
+            <span>Native Bridge</span>
+          </div>
+          <div class="stat">
+            <strong>JS</strong>
+            <span>API Language</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Getting Started</h2>
+        <p>Connect your website with the Hynat Android application.</p>
+      </div>
+
+      <div class="doc-card">
+        <h3>Check Native Bridge</h3>
+        <p>Check whether the Hynat JavaScript bridge is available.</p>
+        <pre><code>if (window.HynatNative) {
+  console.log("Hynat Connected!");
+}</code></pre>
+        <button class="copy" data-copy="if (window.HynatNative) { console.log('Hynat Connected!'); }">Copy Code</button>
+      </div>
+
+      <div class="section-heading">
+        <h2>Available Features</h2>
+        <p>Select any feature from the left navigation.</p>
+      </div>
+
+      <div class="info-card">
+        <strong>Important</strong>
+        <p>
+          Native features require their corresponding Java methods,
+          Android permissions and runtime permission handling.
+          Web API features depend on WebView support.
+        </p>
+      </div>
+
+    </section>
+
+    <footer>
+      Hynat Developer Documentation · Built for Android
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast"></div>
 
 <script>
-const output=document.getElementById("output");
+const features = [
+["Toast","Native","Show Android toast message.","HynatNative.toast('Hello from Hynat');"],
+["Alert","Native","Show native alert dialog.","HynatNative.alert('Hello from Hynat');"],
+["Vibration","Native","Vibrate the Android device.","HynatNative.vibrate(500);"],
+["Share","Native","Open Android share menu.","HynatNative.share('Hello from Hynat');"],
+["Notification","Native","Send Android notification.","HynatNative.notify('Hynat','Test Notification');"],
+["Exit","Native","Close the Android application.","HynatNative.exit();"],
+["Device Info","Web API","Read device browser information.","navigator.userAgent;"],
+["Battery","Web API","Read battery information.","navigator.getBattery();"],
+["Network","Web API","Check internet connection.","navigator.onLine;"],
+["Fullscreen","Web API","Enter fullscreen mode.","document.documentElement.requestFullscreen();"],
+["Status Bar","Native Required","Change Android status bar appearance.","// Requires Android Java implementation"],
+["Orientation","Web API","Lock screen orientation.","screen.orientation.lock('portrait');"],
+["Camera","Web API","Open camera preview.","navigator.mediaDevices.getUserMedia({video:true});"],
+["Gallery","Web API","Select an image from gallery.","// Open image picker"],
+["Video","Web API","Select a video file.","// Open video picker"],
+["Audio","Web API","Select an audio file.","// Open audio picker"],
+["Speech","Web API","Convert speech to text.","new (SpeechRecognition || webkitSpeechRecognition)().start();"],
+["Text To Speech","Web API","Speak text using device speech engine.","speechSynthesis.speak(new SpeechSynthesisUtterance('Hello'));"],
+["QR Scanner","Web API","Scan QR code using camera.","new BarcodeDetector({formats:['qr_code']});"],
+["Download","Web API","Download a file from URL.","// Download file"],
+["App List","Native Required","Get installed Android applications.","// Requires Android package manager bridge"],
+["Open App","Native Required","Launch another installed application.","// Requires Android package launch bridge"],
+["SMS","Web API","Open SMS application.","location.href='sms:?body=Hello';"],
+["Phone Call","Web API","Open phone dialer.","location.href='tel:1234567890';"],
+["Email","Web API","Open email application.","location.href='mailto:test@example.com';"],
+["Contacts","Web API","Pick a contact if supported.","navigator.contacts.select(['name','tel']);"],
+["Clipboard","Web API","Copy text to clipboard.","navigator.clipboard.writeText('Hello');"],
+["Open URL","Web API","Open a website.","window.open('https://google.com','_blank');"],
+["Location","Web API","Get current device location.","navigator.geolocation.getCurrentPosition(console.log);"],
+["Biometric","Native Required","Authenticate using device biometrics.","// Requires Android BiometricPrompt"],
+["Calendar","Native Required","Create a calendar event.","// Requires Android Calendar implementation"],
+["Dialog","Web API","Show JavaScript confirmation dialog.","confirm('Continue?');"],
+["File Picker","Web API","Select any file.","// Open file picker"],
+["Keep Awake","Web API","Prevent screen from sleeping.","navigator.wakeLock.request('screen');"]
+];
 
-function log(message){
- output.textContent=String(message);
+const nativeNav=document.getElementById("nativeNav");
+const webNav=document.getElementById("webNav");
+const androidNav=document.getElementById("androidNav");
+const content=document.getElementById("content");
+const search=document.getElementById("search");
+const crumb=document.getElementById("crumb");
+
+function category(feature){
+ if(feature[1]==="Native")return nativeNav;
+ if(feature[1]==="Native Required")return androidNav;
+ return webNav;
+}
+
+function makeNav(){
+ features.forEach((f,i)=>{
+  const a=document.createElement("a");
+  a.href="#"+i;
+  a.className="nav-link";
+  a.dataset.id=i;
+  a.textContent="◇ "+f[0];
+  a.onclick=e=>{
+   e.preventDefault();
+   showFeature(i);
+   if(innerWidth<=750)document.getElementById("sidebar").classList.remove("open");
+  };
+  category(f).appendChild(a);
+ });
+}
+
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+function copyText(text){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text)
+   .then(()=>toast("Copied!"))
+   .catch(()=>fallback(text));
+ }else{
+  fallback(text);
+ }
+}
+
+function fallback(text){
+ const t=document.createElement("textarea");
+ t.value=text;
+ t.style.position="fixed";
+ t.style.opacity="0";
+ document.body.appendChild(t);
+ t.select();
+ try{
+  document.execCommand("copy");
+  toast("Copied!");
+ }catch(e){
+  toast("Copy failed");
+ }
+ t.remove();
+}
+
+function runFeature(i){
+ const f=features[i];
+ const name=f[0];
+
+ try{
+  switch(name){
+
+   case "Toast":
+    return native("toast","Hello from Hynat");
+
+   case "Alert":
+    return native("alert","Hello from Hynat");
+
+   case "Vibration":
+    return native("vibrate",500);
+
+   case "Share":
+    return native("share","Hello from Hynat");
+
+   case "Notification":
+    return native("notify","Hynat","Test Notification");
+
+   case "Exit":
+    if(confirm("Close application?"))return native("exit");
+    return;
+
+   case "Device Info":
+    return showResult(navigator.userAgent);
+
+   case "Battery":
+    if(!navigator.getBattery)throw Error("Battery API unavailable");
+    return navigator.getBattery().then(b=>
+     showResult("Battery: "+Math.round(b.level*100)+"%\nCharging: "+b.charging)
+    );
+
+   case "Network":
+    return showResult("Online: "+navigator.onLine);
+
+   case "Fullscreen":
+    if(!document.documentElement.requestFullscreen)throw Error("Fullscreen unavailable");
+    return document.documentElement.requestFullscreen();
+
+   case "Status Bar":
+   case "App List":
+   case "Open App":
+   case "Biometric":
+   case "Calendar":
+    throw Error("This feature needs native Java implementation.");
+
+   case "Orientation":
+    if(!screen.orientation?.lock)throw Error("Orientation API unavailable");
+    return screen.orientation.lock("portrait");
+
+   case "Camera":
+    return camera();
+
+   case "Gallery":
+    return picker("image/*");
+
+   case "Video":
+    return picker("video/*");
+
+   case "Audio":
+    return picker("audio/*");
+
+   case "Speech":
+    return speech();
+
+   case "Text To Speech":
+    if(!window.speechSynthesis)throw Error("TTS unavailable");
+    speechSynthesis.speak(new SpeechSynthesisUtterance("Hello from Hynat"));
+    return showResult("Speaking...");
+
+   case "QR Scanner":
+    return qrScan();
+
+   case "Download":{
+    const url=prompt("Enter download URL:");
+    if(!url)return;
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="";
+    a.click();
+    return showResult("Download requested");
+   }
+
+   case "SMS":{
+    const number=prompt("Enter phone number:");
+    if(number)location.href="sms:"+number+"?body=Hello";
+    return;
+   }
+
+   case "Phone Call":{
+    const number=prompt("Enter phone number:");
+    if(number)location.href="tel:"+number;
+    return;
+   }
+
+   case "Email":
+    location.href="mailto:?subject=Hello";
+    return;
+
+   case "Contacts":
+    if(!navigator.contacts?.select)throw Error("Contact Picker unavailable");
+    return navigator.contacts.select(["name","tel"],{multiple:false})
+     .then(x=>showResult(JSON.stringify(x,null,2)));
+
+   case "Clipboard":
+    if(!navigator.clipboard)throw Error("Clipboard unavailable");
+    return navigator.clipboard.writeText("Hello from Hynat")
+     .then(()=>showResult("Copied to clipboard"));
+
+   case "Open URL":{
+    const url=prompt("Enter website URL:");
+    if(url)window.open(url,"_blank");
+    return;
+   }
+
+   case "Location":
+    if(!navigator.geolocation)throw Error("Location unavailable");
+    return navigator.geolocation.getCurrentPosition(
+     p=>showResult("Latitude: "+p.coords.latitude+"\nLongitude: "+p.coords.longitude),
+     e=>showResult("Location error: "+e.message)
+    );
+
+   case "Dialog":
+    return showResult("Selected: "+confirm("Do you want to continue?"));
+
+   case "File Picker":
+    return picker("*/*");
+
+   case "Keep Awake":
+    if(!navigator.wakeLock)throw Error("Wake Lock unavailable");
+    return navigator.wakeLock.request("screen")
+     .then(()=>showResult("Screen Wake Lock requested"));
+  }
+
+ }catch(e){
+  showResult("Error: "+e.message);
+ }
 }
 
 function native(name,...args){
- if(window.HynatNative &&
- typeof window.HynatNative[name]==="function"){
-  return window.HynatNative[name](...args);
+ if(!window.HynatNative || typeof HynatNative[name]!=="function"){
+  throw Error("HynatNative."+name+" is unavailable in MainActivity.java");
  }
- throw new Error("Native method unavailable: "+name);
+ return HynatNative[name](...args);
 }
 
-function unavailable(name){
- log(name+" requires additional native Java implementation.");
+function showResult(message){
+ const box=document.getElementById("result");
+ if(box)box.textContent=String(message);
 }
 
-const features=[
-
-{
-name:"Toast",
-desc:"Show Android toast message.",
-tag:"Native",
-code:'HynatNative.toast("Hello from Hynat");',
-run:()=>native("toast","Hello from Hynat")
-},
-
-{
-name:"Alert",
-desc:"Show native alert dialog.",
-tag:"Native",
-code:'HynatNative.alert("Hello");',
-run:()=>native("alert","Hello from Hynat")
-},
-
-{
-name:"Vibration",
-desc:"Vibrate the Android device.",
-tag:"Native",
-code:'HynatNative.vibrate(500);',
-run:()=>native("vibrate",500)
-},
-
-{
-name:"Share",
-desc:"Open Android share menu.",
-tag:"Native",
-code:'HynatNative.share("Hello World");',
-run:()=>native("share","Hello from Hynat")
-},
-
-{
-name:"Notification",
-desc:"Send Android notification.",
-tag:"Native",
-code:'HynatNative.notify("Hynat","Test Notification");',
-run:()=>native("notify","Hynat","Test Notification")
-},
-
-{
-name:"Exit",
-desc:"Close the Android application.",
-tag:"Native",
-code:'HynatNative.exit();',
-run:()=>{
- if(confirm("Close application?"))native("exit");
+function camera(){
+ if(!navigator.mediaDevices)throw Error("Camera API unavailable");
+ return navigator.mediaDevices.getUserMedia({video:true})
+ .then(stream=>{
+  const video=document.createElement("video");
+  video.srcObject=stream;
+  video.autoplay=true;
+  video.playsInline=true;
+  video.style.width="100%";
+  const box=document.getElementById("result");
+  box.replaceChildren(video);
+ });
 }
-},
 
-{
-name:"Device Info",
-desc:"Get browser and device information.",
-tag:"Web API",
-code:'console.log(navigator.userAgent);',
-run:()=>log("User Agent:\n"+navigator.userAgent)
-},
-
-{
-name:"Battery",
-desc:"Read battery information.",
-tag:"Web API",
-code:'navigator.getBattery().then(b=>console.log(b.level));',
-run:async()=>{
- if(!navigator.getBattery)throw new Error("Battery API unavailable");
- const b=await navigator.getBattery();
- log("Battery: "+Math.round(b.level*100)+"%\nCharging: "+b.charging);
-}
-},
-
-{
-name:"Network",
-desc:"Check internet connection status.",
-tag:"Web API",
-code:'console.log(navigator.onLine);',
-run:()=>log("Online: "+navigator.onLine)
-},
-
-{
-name:"Fullscreen",
-desc:"Enter fullscreen mode.",
-tag:"Web API",
-code:'document.documentElement.requestFullscreen();',
-run:async()=>{
- await document.documentElement.requestFullscreen();
- log("Fullscreen activated");
-}
-},
-
-{
-name:"Status Bar",
-desc:"Change Android status bar appearance.",
-tag:"Native Required",
-code:'// Requires Android Java implementation',
-run:()=>unavailable("Status Bar")
-},
-
-{
-name:"Orientation",
-desc:"Lock screen orientation.",
-tag:"Web API",
-code:'screen.orientation.lock("portrait");',
-run:async()=>{
- if(!screen.orientation?.lock)throw new Error("Orientation API unavailable");
- await screen.orientation.lock("portrait");
- log("Orientation locked");
-}
-},
-
-{
-name:"Camera",
-desc:"Open camera and capture photo.",
-tag:"Web API",
-code:'navigator.mediaDevices.getUserMedia({video:true});',
-run:async()=>{
- const stream=await navigator.mediaDevices.getUserMedia({video:true});
- const video=document.createElement("video");
- video.srcObject=stream;
- video.autoplay=true;
- video.playsInline=true;
- video.style.width="100%";
- output.replaceChildren(video);
-}
-},
-
-{
-name:"Gallery",
-desc:"Select an image from gallery.",
-tag:"Web API",
-code:'// Opens image picker',
-run:()=>{
+function picker(type){
  const input=document.createElement("input");
  input.type="file";
- input.accept="image/*";
+ input.accept=type;
  input.onchange=()=>{
-  const file=input.files[0];
-  if(file)log("Selected: "+file.name);
+  if(input.files[0])showResult("Selected: "+input.files[0].name);
  };
  input.click();
 }
-},
 
-{
-name:"Video",
-desc:"Select a video file.",
-tag:"Web API",
-code:'// Opens video picker',
-run:()=>{
- const input=document.createElement("input");
- input.type="file";
- input.accept="video/*";
- input.onchange=()=>{
-  if(input.files[0])log("Selected: "+input.files[0].name);
- };
- input.click();
-}
-},
-
-{
-name:"Audio",
-desc:"Select an audio file.",
-tag:"Web API",
-code:'// Opens audio picker',
-run:()=>{
- const input=document.createElement("input");
- input.type="file";
- input.accept="audio/*";
- input.onchange=()=>{
-  if(input.files[0])log("Selected: "+input.files[0].name);
- };
- input.click();
-}
-},
-
-{
-name:"Speech",
-desc:"Convert speech to text.",
-tag:"Web API",
-code:'new SpeechRecognition().start();',
-run:()=>{
+function speech(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR)throw new Error("Speech Recognition unavailable");
- const recognition=new SR();
- recognition.lang="en-IN";
- recognition.onresult=e=>log(e.results[0][0].transcript);
- recognition.onerror=e=>log("Speech error: "+e.error);
- recognition.start();
- log("Listening...");
+ if(!SR)throw Error("Speech Recognition unavailable");
+ const r=new SR();
+ r.lang="en-IN";
+ r.onresult=e=>showResult(e.results[0][0].transcript);
+ r.onerror=e=>showResult("Speech error: "+e.error);
+ r.start();
+ showResult("Listening...");
 }
-},
 
-{
-name:"Text To Speech",
-desc:"Speak text using device speech engine.",
-tag:"Web API",
-code:'speechSynthesis.speak(new SpeechSynthesisUtterance("Hello"));',
-run:()=>{
- const utterance=new SpeechSynthesisUtterance("Hello from Hynat");
- speechSynthesis.speak(utterance);
- log("Speaking...");
-}
-},
-
-{
-name:"QR Scanner",
-desc:"Scan QR code using camera.",
-tag:"Web API",
-code:'new BarcodeDetector({formats:["qr_code"]});',
-run:async()=>{
- if(!("BarcodeDetector" in window))
-  throw new Error("BarcodeDetector unavailable");
+async function qrScan(){
+ if(!window.BarcodeDetector)throw Error("BarcodeDetector unavailable");
  const detector=new BarcodeDetector({formats:["qr_code"]});
  const stream=await navigator.mediaDevices.getUserMedia({
   video:{facingMode:"environment"}
@@ -340,257 +850,106 @@ run:async()=>{
  video.srcObject=stream;
  video.autoplay=true;
  video.playsInline=true;
- output.replaceChildren(video);
+ const box=document.getElementById("result");
+ box.replaceChildren(video);
+
  const scan=async()=>{
   try{
    const codes=await detector.detect(video);
    if(codes.length){
-    log("QR Result: "+codes[0].rawValue);
     stream.getTracks().forEach(t=>t.stop());
+    showResult("QR: "+codes[0].rawValue);
    }else requestAnimationFrame(scan);
-  }catch(e){log(e.message);}
+  }catch(e){
+   stream.getTracks().forEach(t=>t.stop());
+   showResult(e.message);
+  }
  };
  video.onloadeddata=scan;
 }
-},
 
+function showFeature(i){
+ const f=features[i];
+ crumb.textContent=f[0];
 
-{
-name:"Download",
-desc:"Download a file from a URL.",
-tag:"Web API",
-code:'// Download a file',
-run:()=>{
- const url=prompt("Enter download URL:");
- if(!url)return;
- const a=document.createElement("a");
- a.href=url;
- a.download="";
- a.click();
- log("Download requested");
-}
-},
+ document.querySelectorAll(".nav-link").forEach(a=>{
+  a.classList.toggle("active",a.dataset.id===String(i));
+ });
 
-{
-name:"App List",
-desc:"Get installed Android applications.",
-tag:"Native Required",
-code:'// Requires Android package manager bridge',
-run:()=>unavailable("App List")
-},
+ content.innerHTML=`
+  <div class="feature-header">
+   <span class="eyebrow">HYNAT API / FEATURE</span>
+   <h1>${escapeHTML(f[0])}</h1>
+   <p>${escapeHTML(f[2])}</p>
+   <div class="feature-meta">
+    <span class="pill">${escapeHTML(f[1])}</span>
+    <span class="pill">JavaScript API</span>
+   </div>
+  </div>
 
-{
-name:"Open App",
-desc:"Launch another installed application.",
-tag:"Native Required",
-code:'// Requires Android package launch bridge',
-run:()=>unavailable("Open App")
-},
+  <div class="section-heading">
+   <h2>Overview</h2>
+   <p>Learn how to use ${escapeHTML(f[0])} in your application.</p>
+  </div>
 
-{
-name:"SMS",
-desc:"Open SMS application with message.",
-tag:"Web API",
-code:'location.href="sms:?body=Hello";',
-run:()=>{
- const number=prompt("Enter phone number (optional):")||"";
- const body=encodeURIComponent("Hello from Hynat");
- location.href="sms:"+number+"?body="+body;
-}
-},
+  <div class="doc-card">
+   <h3>Example</h3>
+   <p>Use the following JavaScript code to test this feature.</p>
+   <pre><code>${escapeHTML(f[3])}</code></pre>
 
-{
-name:"Phone Call",
-desc:"Open phone dialer.",
-tag:"Web API",
-code:'location.href="tel:1234567890";',
-run:()=>{
- const number=prompt("Enter phone number:");
- if(number)location.href="tel:"+number;
-}
-},
+   <div class="code-actions">
+    <button class="copy" id="copyBtn">Copy Code</button>
+    <button class="execute" id="executeBtn">▶ Execute</button>
+   </div>
 
-{
-name:"Email",
-desc:"Open email application.",
-tag:"Web API",
-code:'location.href="mailto:test@example.com";',
-run:()=>{
- location.href="mailto:?subject="+encodeURIComponent("Hello from Hynat");
-}
-},
+   <div class="result" id="result">Execution output will appear here.</div>
+  </div>
 
-{
-name:"Contacts",
-desc:"Pick a contact if supported.",
-tag:"Web API",
-code:'navigator.contacts.select(["name","tel"]);',
-run:async()=>{
- if(!navigator.contacts?.select)
-  throw new Error("Contact Picker unavailable");
- const contacts=await navigator.contacts.select(
-  ["name","tel"],{multiple:false}
- );
- log(JSON.stringify(contacts,null,2));
-}
-},
+  <div class="section-heading">
+   <h2>Implementation Notes</h2>
+  </div>
 
-{
-name:"Clipboard",
-desc:"Copy text to clipboard.",
-tag:"Web API",
-code:'navigator.clipboard.writeText("Hello");',
-run:async()=>{
- await navigator.clipboard.writeText("Hello from Hynat");
- log("Text copied to clipboard");
-}
-},
+  <div class="info-card">
+   <strong>${f[1]==="Native Required"?"Native implementation required":"Compatibility"}</strong>
+   <p>${f[1]==="Native Required"
+    ?"This feature needs additional Android Java code in MainActivity.java. The Execute button will report that requirement."
+    :f[1]==="Native"
+    ?"This feature uses the HynatNative JavaScript bridge. Ensure the corresponding Java method exists."
+    :"This feature uses browser APIs. Availability depends on Android System WebView, HTTPS and runtime permissions."}</p>
+  </div>
+ `;
 
-{
-name:"Open URL",
-desc:"Open a website.",
-tag:"Web API",
-code:'window.open("https://google.com","_blank");',
-run:()=>{
- const url=prompt("Enter website URL:");
- if(url)window.open(url,"_blank");
-}
-},
-
-{
-name:"Location",
-desc:"Get current device location.",
-tag:"Web API",
-code:'navigator.geolocation.getCurrentPosition(console.log);',
-run:()=>new Promise((resolve,reject)=>{
- if(!navigator.geolocation)
-  return reject(new Error("Location unavailable"));
- navigator.geolocation.getCurrentPosition(
-  p=>{
-   log("Latitude: "+p.coords.latitude+
-   "\nLongitude: "+p.coords.longitude);
-   resolve();
-  },
-  reject
- );
-})
-},
-
-{
-name:"Biometric",
-desc:"Authenticate using device biometrics.",
-tag:"Native Required",
-code:'// Requires Android BiometricPrompt implementation',
-run:()=>unavailable("Biometric")
-},
-
-{
-name:"Calendar",
-desc:"Create a calendar event.",
-tag:"Native Required",
-code:'// Requires Android Calendar Intent implementation',
-run:()=>unavailable("Calendar")
-},
-
-{
-name:"Dialog",
-desc:"Show JavaScript confirmation dialog.",
-tag:"Web API",
-code:'confirm("Continue?");',
-run:()=>log("User selected: "+confirm("Do you want to continue?"))
-},
-
-{
-name:"File Picker",
-desc:"Select any file.",
-tag:"Web API",
-code:'// Opens file picker',
-run:()=>{
- const input=document.createElement("input");
- input.type="file";
- input.onchange=()=>{
-  if(input.files[0])log("Selected: "+input.files[0].name);
- };
- input.click();
-}
-},
-
-{
-name:"Keep Awake",
-desc:"Prevent screen from sleeping.",
-tag:"Web API",
-code:'navigator.wakeLock.request("screen");',
-run:async()=>{
- if(!navigator.wakeLock)
-  throw new Error("Wake Lock unavailable");
- await navigator.wakeLock.request("screen");
- log("Screen Wake Lock requested");
-}
+ document.getElementById("copyBtn").onclick=()=>copyText(f[3]);
+ document.getElementById("executeBtn").onclick=()=>runFeature(i);
 }
 
-];
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[ch]);
+}
 
-const container=document.getElementById("features");
-
-features.forEach((feature,index)=>{
- const card=document.createElement("div");
- card.className="card";
-
- const title=document.createElement("h3");
- title.textContent=(index+1)+". "+feature.name;
-
- const tag=document.createElement("span");
- tag.className="tag";
- tag.textContent=feature.tag;
-
- const desc=document.createElement("p");
- desc.textContent=feature.desc;
-
- const pre=document.createElement("pre");
- pre.textContent=feature.code;
-
- const actions=document.createElement("div");
- actions.className="actions";
-
- const execute=document.createElement("button");
- execute.className="execute";
- execute.textContent="Execute";
-
- execute.onclick=async()=>{
-  try{
-   log("Executing "+feature.name+"...");
-   await feature.run();
-  }catch(error){
-   log("Error: "+error.message);
-  }
- };
-
- const copy=document.createElement("button");
- copy.className="copy";
- copy.textContent="Copy Code";
-
- copy.onclick=async()=>{
-  try{
-   await navigator.clipboard.writeText(feature.code);
-   log(feature.name+" code copied");
-  }catch(error){
-   log("Clipboard permission unavailable");
-  }
- };
-
- actions.append(execute,copy);
- card.append(title,tag,desc,pre,actions);
- container.append(card);
+search.addEventListener("input",()=>{
+ const q=search.value.toLowerCase();
+ document.querySelectorAll(".nav-link[data-id]").forEach(a=>{
+  if(a.dataset.id==="overview")return;
+  const f=features[Number(a.dataset.id)];
+  a.style.display=f[0].toLowerCase().includes(q)?"flex":"none";
+ });
 });
 
-document.getElementById("status").textContent=
- window.HynatNative
- ? "Hynat Native Bridge detected"
- : "Hynat Native Bridge not detected. Open inside Hynat Android app.";
+document.getElementById("menuBtn").onclick=()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+};
 
+makeNav();
+
+ 
 </script>
-
+</script>
 </body>
-</html>
-
 </html>
