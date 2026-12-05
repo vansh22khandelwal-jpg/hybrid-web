@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hynat App Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial,sans-serif}
+header{padding:20px;background:#161b22;border-bottom:1px solid #30363d}
+header h2{margin:0;color:#fff}
+header p{color:#8b949e;font-size:13px;margin-bottom:0}
+main{max-width:750px;margin:auto;padding:16px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:17px;margin-bottom:16px}
+h3{font-size:17px;margin:0 0 15px}
+label.field{display:block;font-size:13px;color:#c9d1d9;margin-top:13px}
+input[type=text],input[type=url],input[type=number]{
+width:100%;padding:13px;margin-top:7px;background:#0d1117;
+border:1px solid #30363d;border-radius:8px;color:white;font-size:15px
+}
+input:focus{outline:1px solid #5685ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.feature{display:flex;align-items:center;gap:9px;padding:12px;
+background:#0d1117;border:1px solid #30363d;border-radius:9px;
+font-size:13px;min-height:45px}
+.feature input{width:17px;height:17px;accent-color:#6385ff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.primary{width:100%;background:#527cff;color:white;padding:16px;font-size:15px}
+.secondary{background:#30363d;color:white}
+small{color:#8b949e}
+#count{color:#7da2ff;font-size:13px;margin-top:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Hynat App Builder</h2>
+<p>Website to Android WebView Project</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>App Information</h3>
+
+<label class="field">Application Name</label>
+<input type="text" id="appName" value="My Hynat App">
+
+<label class="field">Website URL</label>
+<input type="url" id="website" value="https://example.com">
+
+<label class="field">Package Name</label>
+<input type="text" id="pkg" value="com.example.myapp">
+
+<label class="field">Version Name</label>
+<input type="text" id="version" value="1.0">
+
+<label class="field">Version Code</label>
+<input type="number" id="versionCode" value="1" min="1">
+
+<label class="field">App Icon (PNG/JPG)</label>
+<input type="file" id="icon" accept="image/png,image/jpeg">
+<small>अनुशंसित आकार: 512 × 512 पिक्सेल</small>
+</div>
+
+<div class="card">
+<h3>Select Native Features</h3>
+<div class="actions">
+<button class="secondary" onclick="selectAll()">Select All</button>
+<button class="secondary" onclick="clearAll()">Clear All</button>
+</div>
+
+<div class="grid" id="features"></div>
+<div id="count">0 features selected</div>
+</div>
+
+<div class="card">
+<h3>Generate Project</h3>
+<p><small>चुने गए फीचर्स के अनुसार Java फ़ाइल तैयार होगी।</small></p>
+<button class="primary" onclick="generate()">Download MainActivity.java</button>
+</div>
+
+</main>
+
+<script>
+const featureList = [
+"Toast",
+"Alert",
+"Vibration",
+"Share",
+"Notification",
+"Exit",
+"Device Info",
+"Battery",
+"Network",
+"Fullscreen",
+"Status Bar",
+"Orientation",
+"Camera",
+"Gallery",
+"Video",
+"Audio",
+"Speech",
+"Text To Speech",
+"QR Scanner",
+"Download",
+"App List",
+"Open App",
+"SMS",
+"Phone Call",
+"Email",
+"Contacts",
+"Clipboard",
+"Open URL",
+"Location",
+"Biometric",
+"Calendar",
+"Dialog",
+"File Picker",
+"Keep Awake"
+];
+
+const featureBox = document.getElementById("features");
+
+featureList.forEach((name,i)=>{
+const label=document.createElement("label");
+label.className="feature";
+
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.value=name;
+checkbox.addEventListener("change",updateCount);
+
+label.appendChild(checkbox);
+label.appendChild(document.createTextNode(name));
+featureBox.appendChild(label);
+});
+
+function selected(){
+return [...document.querySelectorAll("#features input:checked")]
+.map(x=>x.value);
+}
+
+function updateCount(){
+document.getElementById("count").textContent=
+selected().length+" features selected";
+}
+
+function selectAll(){
+document.querySelectorAll("#features input").forEach(x=>x.checked=true);
+updateCount();
+}
+
+function clearAll(){
+document.querySelectorAll("#features input").forEach(x=>x.checked=false);
+updateCount();
+}
+
+function javaEscape(s){
+return s.replace(/\\/g,"\\\\")
+.replace(/"/g,'\\"')
+.replace(/\r/g,"\\r")
+.replace(/\n/g,"\\n");
+}
+
+function generate(){
+
+const name=document.getElementById("appName").value.trim();
+const pkg=document.getElementById("pkg").value.trim();
+const url=document.getElementById("website").value.trim();
+const features=selected();
+
+if(!name || !pkg || !url){
+alert("सभी जरूरी जानकारी भरो");
+return;
+}
+
+if(!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(pkg)){
+alert("Package Name सही नहीं है");
+return;
+}
+
+try{
+const parsed=new URL(url);
+if(!["https:","http:"].includes(parsed.protocol))throw 0;
+}catch(e){
+alert("Website URL सही नहीं है");
+return;
+}
+
+if(features.length===0){
+alert("कम से कम एक Feature चुनो");
+return;
+}
+
+const has=x=>features.includes(x);
+
+let permissions=`<uses-permission android:name="android.permission.INTERNET"/>`;
+
+if(has("Vibration")) permissions+=`
+<uses-permission android:name="android.permission.VIBRATE"/>`;
+
+if(has("Camera")) permissions+=`
+<uses-permission android:name="android.permission.CAMERA"/>`;
+
+if(has("Audio") || has("Video")) permissions+=`
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>`;
+
+if(has("Location")) permissions+=`
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>`;
+
+if(has("Notification")) permissions+=`
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>`;
+
+const bridgeMethods = `
+    @JavascriptInterface
+    public void toast(String message) {
+        runOnUiThread(() -> Toast.makeText(
+            MainActivity.this, message, Toast.LENGTH_SHORT
+        ).show());
+    }
+
+    @JavascriptInterface
+    public void alert(String message) {
+        runOnUiThread(() -> new AlertDialog.Builder(MainActivity.this)
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show());
+    }
+
+    @JavascriptInterface
+    public void vibrate(long ms) {
+        Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);
+        if(v!=null && v.hasVibrator()){
+            long duration=Math.max(1,Math.min(ms,5000));
+            if(Build.VERSION.SDK_INT>=26)
+                v.vibrate(VibrationEffect.createOneShot(duration,-1));
+            else v.vibrate(duration);
+        }
+    }
+
+    @JavascriptInterface
+    public void share(String text) {
+        Intent i=new Intent(Intent.ACTION_SEND);
+        i.setType("text/plain");
+        i.putExtra(Intent.EXTRA_TEXT,text);
+        startActivity(Intent.createChooser(i,"Share"));
+    }
+
+    @JavascriptInterface
+    public void notify(String title,String message) {
+        runOnUiThread(() -> {
+            if(Build.VERSION.SDK_INT>=23 &&
+               checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+               !=PackageManager.PERMISSION_GRANTED &&
+               Build.VERSION.SDK_INT>=33){
+                requestPermissions(new String[]{
+                    Manifest.permission.POST_NOTIFICATIONS
+                },103);
+                Toast.makeText(MainActivity.this,
+                    "Notification permission required",
+                    Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            NotificationManager nm=(NotificationManager)
+                getSystemService(NOTIFICATION_SERVICE);
+
+            if(Build.VERSION.SDK_INT>=26){
+                nm.createNotificationChannel(new NotificationChannel(
+                    "hynat","Hynat Notifications",
+                    NotificationManager.IMPORTANCE_DEFAULT
+                ));
+            }
+
+            Notification.Builder b;
+            if(Build.VERSION.SDK_INT>=26)
+                b=new Notification.Builder(MainActivity.this,"hynat");
+            else
+                b=new Notification.Builder(MainActivity.this);
+
+            b.setContentTitle(title)
+             .setContentText(message)
+             .setSmallIcon(android.R.drawable.ic_dialog_info);
+
+            nm.notify((int)System.currentTimeMillis(),b.build());
+        });
+    }
+
+    @JavascriptInterface
+    public void exit() {
+        runOnUiThread(() -> finish());
+    }
+`;
+
+let jsApis=[];
+
+if(has("Toast")) jsApis.push(`toast:(s)=>n.toast(String(s))`);
+if(has("Alert")) jsApis.push(`alert:(s)=>n.alert(String(s))`);
+if(has("Vibration")) jsApis.push(`vibrate:(ms=300)=>n.vibrate(Number(ms))`);
+if(has("Share")) jsApis.push(`share:(s)=>n.share(String(s))`);
+if(has("Notification")) jsApis.push(`notify:(t,m)=>n.notify(String(t),String(m))`);
+if(has("Exit")) jsApis.push(`exit:()=>n.exit()`);
+
+const javaCode=`package ${pkg};
+
+import android.app.*;
+import android.os.*;
+import android.Manifest;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.webkit.*;
+import android.widget.*;
+import android.view.*;
+import java.util.*;
+
+public class MainActivity extends Activity {
+
+    WebView web;
+    ValueCallback<Uri[]> fileCallback;
+    PermissionRequest pendingRequest;
+    GeolocationPermissions.Callback geoCallback;
+    String geoOrigin;
+    String[] pendingPermissions;
+
+    static final int PERMISSION_CODE=101;
+    static final int FILE_CODE=102;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState){
+        super.onCreate(savedInstanceState);
+
+        getWindow().setStatusBarColor(0xFF10131C);
+
+        web=new WebView(this);
+        setContentView(web);
+
+        WebSettings settings=web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setSupportMultipleWindows(true);
+        settings.setAllowContentAccess(true);
+        settings.setAllowFileAccess(false);
+        settings.setGeolocationEnabled(true);
+
+        web.clearCache(true);
+
+        CookieManager cookies=CookieManager.getInstance();
+        cookies.setAcceptCookie(true);
+        if(Build.VERSION.SDK_INT>=21)
+            cookies.setAcceptThirdPartyCookies(web,true);
+
+        web.addJavascriptInterface(new HynatBridge(),"HynatNative");
+
+        web.setWebViewClient(new WebViewClient());
+
+        web.setWebChromeClient(new WebChromeClient(){
+
+            @Override
+            public void onPermissionRequest(PermissionRequest request){
+                runOnUiThread(()->{
+                    ArrayList<String> list=new ArrayList<>();
+
+                    for(String r:request.getResources()){
+                        if(r.equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE))
+                            list.add(Manifest.permission.CAMERA);
+                        if(r.equals(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                            list.add(Manifest.permission.RECORD_AUDIO);
+                    }
+
+                    if(list.isEmpty()){
+                        request.grant(request.getResources());
+                        return;
+                    }
+
+                    String[] p=list.toArray(new String[0]);
+
+                    if(hasPermissions(p)){
+                        request.grant(request.getResources());
+                    }else{
+                        pendingRequest=request;
+                        pendingPermissions=p;
+                        requestPermissions(p,PERMISSION_CODE);
+                    }
+                });
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest r){
+                if(pendingRequest==r) pendingRequest=null;
+            }
+
+            @Override
+            public void onGeolocationPermissionsShowPrompt(
+                String origin,GeolocationPermissions.Callback callback){
+
+                geoOrigin=origin;
+                geoCallback=callback;
+
+                String[] p={
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                };
+
+                if(hasAnyPermission(p)){
+                    callback.invoke(origin,true,false);
+                    geoCallback=null;
+                }else{
+                    pendingPermissions=p;
+                    requestPermissions(p,PERMISSION_CODE);
+                }
+            }
+
+            @Override
+            public boolean onShowFileChooser(
+                WebView view,ValueCallback<Uri[]> callback,
+                FileChooserParams params){
+
+                if(fileCallback!=null) fileCallback.onReceiveValue(null);
+                fileCallback=callback;
+
+                Intent i=new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+
+                try{
+                    startActivityForResult(i,FILE_CODE);
+                }catch(Exception e){
+                    fileCallback=null;
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        web.setDownloadListener((u,ua,cd,mime,size)->{
+            try{
+                Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse(u));
+                startActivity(i);
+            }catch(Exception e){
+                Toast.makeText(this,"Download failed",
+                    Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        web.loadUrl("${javaEscape(url)}");
+    }
+
+    public class HynatBridge {
+${bridgeMethods}
+    }
+
+    boolean hasPermissions(String[] p){
+        if(Build.VERSION.SDK_INT<23) return true;
+        for(String s:p){
+            if(checkSelfPermission(s)!=PackageManager.PERMISSION_GRANTED)
+                return false;
+        }
+        return true;
+    }
+
+    boolean hasAnyPermission(String[] p){
+        if(Build.VERSION.SDK_INT<23) return true;
+        for(String s:p){
+            if(checkSelfPermission(s)==PackageManager.PERMISSION_GRANTED)
+                return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(
+        int requestCode,String[] permissions,int[] results){
+
+        super.onRequestPermissionsResult(requestCode,permissions,results);
+        if(requestCode!=PERMISSION_CODE) return;
+
+        if(pendingRequest!=null){
+            if(hasPermissions(pendingPermissions))
+                pendingRequest.grant(pendingRequest.getResources());
+            else pendingRequest.deny();
+            pendingRequest=null;
+        }
+
+        if(geoCallback!=null){
+            boolean granted=hasAnyPermission(new String[]{
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+            geoCallback.invoke(geoOrigin,granted,false);
+            geoCallback=null;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode,int resultCode,Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+
+        if(requestCode==FILE_CODE && fileCallback!=null){
+            Uri[] result=null;
+            if(resultCode==RESULT_OK && data!=null && data.getData()!=null)
+                result=new Uri[]{data.getData()};
+            fileCallback.onReceiveValue(result);
+            fileCallback=null;
+        }
+    }
+
+    @Override
+    public void onBackPressed(){
+        if(web!=null && web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy(){
+        if(web!=null){
+            web.destroy();
+            web=null;
+        }
+        super.onDestroy();
+    }
+}`;
+
+const blob=new Blob([javaCode],{type:"text/x-java"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="MainActivity.java";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+</script>
+</body>
+</html>
