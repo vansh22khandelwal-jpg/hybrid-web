@@ -470,3 +470,41 @@ render(apis);
 </script>
 </body>
 </html>
+r.clipboard.writeText(text)
+.then(()=>status("Copied!"))
+.catch(()=>fallback(text));
+}else{
+fallback(text);
+}
+}
+
+function fallback(text){
+const t=document.createElement("textarea");
+t.value=text;
+document.body.appendChild(t);
+t.select();
+try{
+document.execCommand("copy");
+status("Copied!");
+}catch(e){
+status("Copy failed");
+}
+t.remove();
+}
+
+function status(message){
+document.getElementById("status").textContent=message;
+}
+
+function filter(){
+const q=document.getElementById("search").value.toLowerCase();
+render(apis.filter(a=>
+a.name.toLowerCase().includes(q) ||
+a.desc.toLowerCase().includes(q)
+));
+}
+
+render(apis);
+</script>
+</body>
+</html>
